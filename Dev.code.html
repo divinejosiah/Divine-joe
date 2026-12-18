@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dev.code - Learn Python and AI Engineering</title>
+<meta name="description" content="Free, hands-on tutorials for Python and AI engineering. Run real code in the page, track your progress and earn certificates.">
+<meta name="theme-color" content="#3a2fe0">
+<meta property="og:title" content="dev.code - Learn Python and AI Engineering">
+<meta property="og:description" content="Sixteen short tracks from Python to deployed models, with videos, notes and study sessions.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233a2fe0'/%3E%3Ctext x='32' y='43' font-size='30' font-family='monospace' font-weight='800' text-anchor='middle' fill='white'%3E%3C/%3E%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #f2f4fb; --side: #ffffff; --panel: #ffffff; --panel2: #eceffa; --line: #d9ddf0;
+    --text: #0f1330; --muted: #566086;
+    --accent: #3a2fe0; --accent-ink: #ffffff; --signal: #ff6a3d;
+    --green: var(--accent); --blue: #2563eb; --violet: #6d3df0; --amber: #b45309; --red: #d9322f; --pink: #c026a3;
+    --code-bg: #0f1226; --code-text: #dfe6ff; --code-out: #7ff0c6;
+    --grid: rgba(58,47,224,.07);
+    --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --sans: "Hanken Grotesk", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    --mono: "JetBrains Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+    --shadow: 0 1px 0 rgba(15,19,48,.04), 0 12px 32px -16px rgba(15,19,48,.22);
+  }
+  [data-theme=dark] {
+    --bg: #0c0f22; --side: #10142b; --panel: #151a35; --panel2: #1d2344; --line: #2a3158;
+    --text: #eef0ff; --muted: #9aa3cc;
+    --accent: #8f88ff; --accent-ink: #0c0f22; --signal: #ffb347;
+    --blue: #7aa2ff; --violet: #b196ff; --amber: #ffcb6b; --red: #ff7b78; --pink: #f58ae0;
+    --code-bg: #080a18; --code-text: #dfe6ff; --code-out: #7ff0c6;
+    --grid: rgba(143,136,255,.08);
+    --shadow: 0 1px 0 rgba(255,255,255,.03), 0 16px 40px -18px rgba(0,0,0,.7);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); }
+  body { line-height: 1.65; font-size: 16px; }
+  a { color: var(--accent); }
+  button { font-family: var(--sans); }
+  .hidden { display: none !important; }
+  :focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; border-radius: 6px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+  /* ---------- Top bar ---------- */
+  header.top {
+    position: fixed; top: 0; left: 0; right: 0; height: 60px; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 18px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+  }
+  .brand { font-family: var(--display); font-size: 26px; font-weight: 800; letter-spacing: -.03em; cursor: pointer; user-select: none; }
+  .brand .dot { color: var(--signal); }
+  .brand .code { color: var(--text); }
+  .top-right { display: flex; align-items: center; gap: 8px; }
+  .chip { font-family: var(--mono); font-size: 12px; color: var(--muted); border: 1px solid var(--line); background: var(--panel); padding: 5px 10px; border-radius: 8px; }
+  .chip.xp { color: var(--amber); }
+  .chip.streak { color: var(--signal); }
+  .icon-btn { background: var(--panel); border: 1px solid var(--line); color: var(--text); width: 38px; height: 38px; border-radius: 10px; cursor: pointer; font-size: 16px; }
+  .icon-btn:hover { border-color: var(--accent); }
+  .icon-btn.on { border-color: var(--accent); color: var(--accent); background: var(--panel2); }
+  .menu-btn { display: none; }
+
+  /* ---------- Layout ---------- */
+  .app { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; padding-top: 60px; }
+  nav.side {
+    position: sticky; top: 60px; height: calc(100vh - 60px); overflow-y: auto;
+    background: var(--side); border-right: 1px solid var(--line); padding: 14px 10px 40px;
+  }
+  .side h4 { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .08em; margin: 18px 10px 6px; font-weight: 500; }
+  .side .group { margin-bottom: 2px; }
+  .side .group-title {
+    width: 100%; display: flex; justify-content: space-between; align-items: center; background: none; border: none;
+    color: var(--text); font-weight: 700; font-size: 15px; padding: 9px 10px; border-radius: 8px; cursor: pointer; text-align: left;
+  }
+  .side .group-title:hover { background: var(--panel2); }
+  .side .group-title .arrow { color: var(--muted); font-size: 14px; transition: transform .2s; }
+  .side .group.open .arrow { transform: rotate(90deg); }
+  .side ul { list-style: none; margin: 0 0 6px 14px; padding: 0 0 0 10px; display: none; border-left: 2px solid var(--line); }
+  .side .group.open ul { display: block; }
+  .side li a {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 6px;
+    color: var(--muted); text-decoration: none; font-size: 14px; cursor: pointer;
+  }
+  .side li a:hover { color: var(--text); background: var(--panel2); }
+  .side li a.active { color: var(--accent); background: var(--panel2); font-weight: 700; }
+  .side li a .tick { color: var(--accent); font-size: 12px; font-weight: 800; }
+
+  main.content { min-width: 0; padding: 0 0 80px; }
+  .page { max-width: 980px; margin: 0 auto; padding: 36px 36px 0; }
+
+  /* ---------- Home hero ---------- */
+  .hero {
+    display: grid; grid-template-columns: 1.05fr 1fr; gap: 36px; align-items: center;
+    border: 1px solid var(--line); border-radius: 24px; padding: 44px 40px; margin-top: 6px;
+    background-color: var(--panel);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 28px 28px; box-shadow: var(--shadow);
+  }
+  .hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 5vw, 54px); line-height: 1.02; letter-spacing: -.035em; margin: 0 0 16px; }
+  .hero h1 em { font-style: normal; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--signal) 55%, transparent) 62%); }
+  .hero p { color: var(--muted); font-size: 18px; max-width: 520px; margin: 0 0 24px; }
+  .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    background: var(--accent); color: var(--accent-ink); border: 2px solid var(--accent); padding: 11px 20px;
+    border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; transition: transform .12s, box-shadow .12s;
+    box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 55%, #000);
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 55%, #000); }
+  .btn.ghost { background: var(--panel); color: var(--text); border-color: var(--line); box-shadow: 0 4px 0 var(--line); }
+  .btn.ghost:hover { border-color: var(--accent); }
+  .btn:disabled { opacity: .4; cursor: default; }
+
+  /* hero lab */
+  .lab { background: var(--code-bg); color: var(--code-text); border-radius: 18px; border: 1px solid #2a3158; overflow: hidden; box-shadow: var(--shadow); }
+  .lab-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid #232a4d; font-family: var(--mono); font-size: 12px; color: #8f98c8; }
+  .lab-head b { color: var(--code-out); font-weight: 500; }
+  .lab canvas { display: block; width: 100%; height: 210px; }
+  .lab-ctl { padding: 12px 14px 14px; border-top: 1px solid #232a4d; }
+  .lab-ctl label { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: #aab3de; }
+  .lab-ctl input[type=range] { width: 100%; accent-color: #ff8a5c; margin: 6px 0 10px; }
+  .lab-row { display: flex; gap: 8px; align-items: center; }
+  .lab-row .btn { padding: 7px 14px; font-size: 13px; border-radius: 9px; box-shadow: none; background: #ff8a5c; border-color: #ff8a5c; color: #1a0c06; }
+  .lab-row .btn.ghost { background: transparent; color: #dfe6ff; border-color: #38406b; }
+  #lab-msg { font-family: var(--mono); font-size: 12px; color: #aab3de; margin-left: auto; text-align: right; }
+  #lab-msg.bad { color: #ff9d9a; }
+  #lab-msg.good { color: var(--code-out); }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 22px 0 8px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); overflow: hidden; }
+  .stat { padding: 16px 18px; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat b { display: block; font-size: 30px; font-family: var(--display); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+  .stat span { color: var(--muted); font-size: 13px; }
+  h2.sec { font-family: var(--display); font-size: 26px; letter-spacing: -.02em; margin: 40px 0 6px; }
+  p.sec-sub { color: var(--muted); margin: 0 0 16px; max-width: 60ch; }
+
+  /* learning path */
+  .path { position: relative; display: grid; gap: 12px; }
+  .step { position: relative; display: grid; grid-template-columns: 52px 1fr auto; gap: 16px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-left: 6px solid var(--c, var(--accent)); border-radius: 16px; padding: 16px 20px 16px 14px; cursor: pointer; transition: transform .12s, box-shadow .12s; }
+  .step:hover { transform: translateX(3px); box-shadow: var(--shadow); }
+  .step .num { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 18px; background: var(--c, var(--accent)); color: #0c0f22; }
+  .step.complete .num { font-size: 20px; }
+  .step h3 { margin: 0; font-size: 18px; font-family: var(--display); letter-spacing: -.01em; }
+  .step p { margin: 2px 0 8px; color: var(--muted); font-size: 14px; }
+  .step .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .step .bar { max-width: 340px; margin: 0; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+  .tcard {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; cursor: pointer;
+    position: relative; overflow: hidden; transition: transform .12s, box-shadow .12s;
+  }
+  .tcard::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--c, var(--accent)); }
+  .tcard:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .tcard .ic { font-size: 26px; }
+  .tcard h3 { margin: 8px 0 4px; font-size: 18px; font-family: var(--display); }
+  .tcard p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+  .tcard .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .bar { height: 8px; background: var(--panel2); border-radius: 8px; overflow: hidden; margin-top: 10px; border: 1px solid var(--line); }
+  .bar > div { height: 100%; width: 0; background: var(--c, var(--accent)); transition: width .4s; }
+
+  /* ---------- Search ---------- */
+  .search {
+    display: flex; gap: 10px; align-items: center; background: var(--panel); border: 2px solid var(--line);
+    border-radius: 14px; padding: 4px 6px 4px 14px; margin-top: 22px;
+  }
+  .search:focus-within { border-color: var(--accent); }
+  .search input { flex: 1; background: none; border: none; outline: none; color: var(--text); font-size: 16px; padding: 10px 0; font-family: var(--sans); }
+  .results { margin-top: 10px; display: grid; gap: 8px; }
+  .result { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; cursor: pointer; }
+  .result:hover { border-color: var(--accent); }
+  .result small { color: var(--muted); display: block; margin-top: 2px; }
+
+  /* ---------- Lesson page ---------- */
+  .crumbs { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .crumbs a { color: var(--muted); text-decoration: none; cursor: pointer; }
+  .crumbs a:hover { color: var(--accent); }
+  h1.title { font-family: var(--display); font-size: clamp(30px, 4vw, 44px); margin: 6px 0 10px; letter-spacing: -.035em; line-height: 1.08; }
+  .intro { font-size: 18px; color: var(--muted); margin: 0 0 18px; max-width: 65ch; }
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; align-items: center; }
+  .toolbar .btn.ghost { padding: 8px 14px; font-size: 14px; box-shadow: none; border-width: 1px; }
+  .lesson h2 { font-family: var(--display); font-size: 24px; margin: 32px 0 10px; letter-spacing: -.02em; }
+  .lesson p, .lesson li { font-size: 17px; max-width: 70ch; }
+  .lesson ul { padding-left: 20px; }
+  .lesson code, code { font-family: var(--mono); background: var(--panel2); padding: 2px 6px; border-radius: 6px; font-size: .88em; color: var(--accent); border: 1px solid var(--line); }
+  .note { border: 1px solid var(--line); border-left: 6px solid var(--amber); background: var(--panel); border-radius: 12px; padding: 14px 16px; margin: 18px 0; max-width: 70ch; }
+  .note.tip { border-left-color: var(--accent); }
+  .note.warn { border-left-color: var(--red); }
+  .editor { margin: 14px 0 6px; border-radius: 14px; overflow: hidden; background: var(--code-bg); border: 1px solid #2a3158; box-shadow: var(--shadow); }
+  .editor-head { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; background: #0b0e20; border-bottom: 1px solid #232a4d; font-family: var(--mono); font-size: 12px; color: #8f98c8; }
+  .editor-head .run { background: #ff8a5c; color: #1a0c06; border: none; padding: 6px 14px; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 13px; }
+  .editor-head .run:hover { filter: brightness(1.08); }
+  textarea.code {
+    width: 100%; min-height: 150px; resize: vertical; border: none; outline: none; background: transparent; color: var(--code-text);
+    padding: 16px; font-family: var(--mono); font-size: 14px; line-height: 1.6;
+  }
+  pre.out { margin: 0; padding: 14px 16px; border-top: 1px solid #232a4d; background: #05070f; color: var(--code-out); font-family: var(--mono); font-size: 14px; white-space: pre-wrap; min-height: 56px; }
+  pre.out.err { color: #ff9d9a; }
+  .exercise { margin-top: 26px; background: var(--panel); border: 2px dashed var(--violet); border-radius: 16px; padding: 20px; }
+  .exercise h3 { margin: 0 0 6px; color: var(--violet); font-size: 18px; font-family: var(--display); }
+  .exercise p { margin: 0 0 12px; }
+  .exercise .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .exercise input { flex: 1; min-width: 200px; background: var(--bg); color: var(--text); border: 2px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 15px; outline: none; font-family: var(--sans); }
+  .exercise input:focus { border-color: var(--violet); }
+  .fb { font-weight: 700; }
+  .fb.ok { color: #0f9f6e; }
+  [data-theme=dark] .fb.ok { color: #6ee7b7; }
+  .fb.no { color: var(--red); }
+  .pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 36px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 20px; }
+  .done-badge { color: var(--accent); font-family: var(--mono); font-size: 13px; }
+
+  /* ---------- Courses ---------- */
+  .course-group { margin-top: 28px; }
+  .course-group h3 { font-family: var(--display); font-size: 20px; margin: 0 0 10px; padding-left: 12px; border-left: 6px solid var(--c, var(--accent)); }
+  .course { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 10px; }
+  .course b { display: block; font-size: 16px; }
+  .course span { color: var(--muted); font-size: 14px; }
+  .course a { color: var(--text); background: var(--panel2); border: 1px solid var(--line); text-decoration: none; padding: 8px 12px; border-radius: 10px; font-size: 14px; white-space: nowrap; font-weight: 700; }
+  .course a:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ---------- Voice panel ---------- */
+  .voice-fab {
+    position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 60px; height: 60px; border-radius: 50%; border: none;
+    background: var(--signal); color: #1a0c06; font-size: 26px; cursor: pointer; box-shadow: 0 6px 0 color-mix(in srgb, var(--signal) 55%, #000), 0 16px 30px -10px rgba(0,0,0,.4);
+  }
+  .voice-fab.listening { animation: pulse 1.1s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,106,61,.6); } 100% { box-shadow: 0 0 0 18px rgba(255,106,61,0); } }
+  .voice-panel {
+    position: fixed; right: 20px; bottom: 92px; width: 360px; max-width: calc(100vw - 40px); z-index: 30;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px; box-shadow: var(--shadow);
+  }
+  .voice-panel h4 { margin: 0 0 4px; font-size: 16px; font-family: var(--display); }
+  .voice-panel p.s { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+  .voice-panel .row { display: flex; gap: 8px; }
+  .voice-panel input { flex: 1; background: var(--bg); color: var(--text); border: 2px solid var(--line); border-radius: 10px; padding: 10px; font-size: 14px; outline: none; font-family: var(--sans); }
+  .voice-panel .reply { margin-top: 10px; font-size: 14px; max-height: 200px; overflow-y: auto; }
+  .voice-panel .reply b { color: var(--accent); }
+
+  /* ---------- Login ---------- */
+  body.locked header.top, body.locked .app, body.locked .voice-fab, body.locked .voice-panel { display: none !important; }
+  .auth { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; overflow-y: auto;
+    background-color: var(--bg); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 28px 28px; }
+  .auth-card { width: 100%; max-width: 410px; background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 30px; box-shadow: var(--shadow); }
+  .auth-card .brand { font-size: 38px; text-align: center; cursor: default; }
+  .auth-card .sub { text-align: center; color: var(--muted); font-size: 14px; margin: 4px 0 18px; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 4px; }
+  .tabs button { background: none; border: none; color: var(--muted); padding: 9px; border-radius: 9px; font-weight: 700; cursor: pointer; }
+  .tabs button.on { background: var(--panel); color: var(--accent); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  .auth label { display: block; font-size: 13px; color: var(--muted); margin: 14px 0 5px; }
+  .auth input[type=text], .auth input[type=email], .auth input[type=password] { width: 100%; background: var(--bg); color: var(--text); border: 2px solid var(--line); border-radius: 10px; padding: 11px 12px; font-size: 15px; outline: none; font-family: var(--sans); }
+  .auth input:focus { border-color: var(--accent); }
+  .pw { position: relative; } .pw button { position: absolute; right: 6px; top: 5px; background: none; border: none; color: var(--muted); cursor: pointer; padding: 6px; }
+  .meter { height: 5px; border-radius: 4px; background: var(--line); margin-top: 7px; overflow: hidden; }
+  .meter div { height: 100%; width: 0; transition: width .25s, background .25s; }
+  .auth .check { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin: 16px 0; }
+  .auth .btn { width: 100%; }
+  .auth .err { color: var(--red); font-size: 13px; min-height: 18px; margin-top: 10px; }
+  .auth .fine { font-size: 12px; color: var(--muted); text-align: center; margin: 14px 0 0; }
+
+  /* ---------- User menu, resume card ---------- */
+  .user { position: relative; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; border: none; cursor: pointer; font-weight: 800; color: var(--accent-ink); background: var(--accent); }
+  .umenu { position: absolute; right: 0; top: 46px; width: 230px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 8px; box-shadow: var(--shadow); }
+  .umenu .who { padding: 8px 10px 10px; border-bottom: 1px solid var(--line); margin-bottom: 6px; font-size: 13px; color: var(--muted); }
+  .umenu .who b { display: block; color: var(--text); font-size: 15px; }
+  .umenu button { width: 100%; text-align: left; background: none; border: none; color: var(--text); padding: 9px 10px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+  .umenu button:hover { background: var(--panel2); }
+  .resume { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; padding: 18px 20px; cursor: pointer; border-radius: 16px; border: 2px solid var(--accent); background: var(--panel); box-shadow: 0 5px 0 var(--accent); }
+  .resume:hover { transform: translateY(-1px); }
+  .resume small { display: block; font-family: var(--mono); color: var(--accent); font-size: 12px; }
+  .resume b { font-size: 19px; font-family: var(--display); } .resume span { color: var(--muted); font-size: 14px; } .resume .go { color: var(--accent); font-weight: 800; white-space: nowrap; }
+  @media (max-width: 640px) { #progress-chip, #streak-chip { display: none; } }
+
+  /* ---------- Certificates ---------- */
+  .cert-sheet { background: #fffdf7; color: #1a1f2e; border: 8px double var(--c); border-radius: 6px; padding: 48px 40px; text-align: center; max-width: 860px; margin: 10px auto; }
+  .cert-sheet .cb { font-family: var(--display); font-size: 32px; font-weight: 800; color: var(--c); }
+  .cert-sheet .ck { letter-spacing: 3px; font-size: 13px; color: #5d6678; font-weight: 700; margin: 6px 0 28px; }
+  .cert-sheet h1 { font-size: 44px; margin: 8px 0; letter-spacing: -1px; font-family: var(--display); }
+  .cert-sheet h2 { font-size: 32px; color: var(--c); margin: 10px 0 26px; font-family: var(--display); }
+  .cert-sheet p { margin: 0; color: #3b4358; }
+  .cert-foot { display: flex; justify-content: space-around; align-items: center; margin-top: 20px; font-size: 14px; }
+  .cert-foot b { display: block; } .cert-foot span { color: #5d6678; font-size: 12px; } .seal { font-size: 46px; }
+  .locked-note { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+  @media print { @page { size: landscape; margin: 12mm; } body * { visibility: hidden; }
+    .cert-sheet, .cert-sheet * { visibility: visible; } .cert-sheet { position: absolute; left: 0; top: 0; width: 100%; max-width: none; margin: 0; } }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .app { grid-template-columns: 1fr; }
+    nav.side { position: fixed; top: 60px; left: 0; bottom: 0; width: 290px; height: auto; transform: translateX(-100%); transition: transform .25s; z-index: 15; }
+    nav.side.open { transform: none; }
+    .menu-btn { display: inline-block; }
+    .page { padding: 24px 18px 0; }
+    .hero { grid-template-columns: 1fr; padding: 28px 20px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: none; }
+    .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .step { grid-template-columns: 44px 1fr; }
+    .step .meta { display: none; }
+  }
+
+  /* ================= v2 additions ================= */
+  #read-bar { position: fixed; top: 60px; left: 0; height: 3px; width: 0; z-index: 25; background: linear-gradient(90deg, var(--accent), var(--signal)); }
+  .chip.clock { color: var(--text); font-weight: 500; }
+  button.chip { cursor: pointer; font-family: var(--mono); }
+  button.chip.focus { color: var(--accent); border-color: var(--accent); }
+  button.chip.focus:hover { background: var(--panel2); }
+  button.chip.focus.live { background: var(--signal); border-color: var(--signal); color: #1a0c06; font-weight: 700; animation: livepulse 2s infinite; }
+  @keyframes livepulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,106,61,.5); } 50% { box-shadow: 0 0 0 7px rgba(255,106,61,0); } }
+  @media (max-width: 1100px) { #clock-chip { display: none; } }
+
+  /* hero polish */
+  .hero { position: relative; overflow: hidden; }
+  .hero > canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; pointer-events: none; }
+  .hero > div { position: relative; z-index: 1; }
+  .hero::after { content: ""; position: absolute; right: -80px; top: -80px; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--signal) 35%, transparent), transparent 65%); pointer-events: none; }
+  .hero h1 em { background: linear-gradient(transparent 60%, color-mix(in srgb, var(--signal) 60%, transparent) 60%); padding: 0 2px; }
+  .lab { box-shadow: 0 30px 70px -30px var(--accent), var(--shadow); }
+
+  /* ticker */
+  .ticker { overflow: hidden; margin: 18px 0 0; border-block: 1px solid var(--line); background: var(--panel); border-radius: 14px; border: 1px solid var(--line); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .ticker-track { display: flex; width: max-content; animation: slide 38s linear infinite; }
+  .ticker span { font-family: var(--mono); font-size: 13px; padding: 11px 22px; color: var(--muted); white-space: nowrap; }
+  .ticker span::before { content: "◆"; color: var(--signal); margin-right: 14px; font-size: 9px; vertical-align: 2px; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* today strip */
+  .today { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 0; margin-top: 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); overflow: hidden; box-shadow: var(--shadow); }
+  .today > div { padding: 20px 24px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+  .today > div + div { border-left: 1px solid var(--line); }
+  .t-clock { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--panel)), var(--panel)); }
+  .t-time { font-family: var(--display); font-weight: 800; font-size: 52px; letter-spacing: -.04em; line-height: 1; }
+  .t-date { color: var(--muted); font-size: 14px; }
+  .t-greet { font-weight: 700; margin-top: 4px; }
+  .t-goal { flex-direction: row !important; align-items: center; gap: 16px !important; }
+  .t-goal b, .t-focus b { display: block; font-size: 16px; }
+  .t-goal span, .t-focus span { color: var(--muted); font-size: 14px; }
+  .ring { --p: 0; width: 76px; height: 76px; border-radius: 50%; flex: none; display: grid; place-items: center; background: conic-gradient(var(--signal) calc(var(--p) * 1%), var(--panel2) 0); position: relative; }
+  .ring::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: var(--panel); }
+  .ring b { position: relative; font-family: var(--mono); font-size: 15px; }
+  .t-actions { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
+  .t-actions .btn { padding: 8px 14px; font-size: 14px; }
+  .t-actions a { font-size: 14px; font-weight: 700; }
+
+  /* path tint */
+  .step { background: linear-gradient(90deg, color-mix(in srgb, var(--c) 11%, var(--panel)), var(--panel) 45%); }
+
+  /* video */
+  .video { margin: 4px 0 22px; }
+  .vframe { position: relative; aspect-ratio: 16 / 9; max-width: 760px; border-radius: 18px; overflow: hidden; cursor: pointer; display: grid; place-items: center;
+    background: radial-gradient(500px 260px at 20% 10%, color-mix(in srgb, var(--c) 55%, transparent), transparent 70%), linear-gradient(135deg, #1a1f45, #0a0c1c); box-shadow: var(--shadow); border: 1px solid #2a3158; }
+  .vframe:hover .vplay { transform: scale(1.08); }
+  .vplay { width: 78px; height: 78px; border-radius: 50%; background: #ff6a3d; color: #1a0c06; font-size: 30px; display: grid; place-items: center; padding-left: 6px; box-shadow: 0 8px 0 #b8421f, 0 20px 40px -10px rgba(0,0,0,.6); transition: transform .15s; }
+  .vcap { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 20px; background: linear-gradient(transparent, rgba(5,7,15,.88)); color: #fff; }
+  .vcap b { display: block; font-family: var(--display); font-size: 18px; }
+  .vcap span { color: #b7bfe6; font-size: 13px; }
+  .vframe iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .vlink { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 700; text-decoration: none; }
+  .vlink:hover { text-decoration: underline; }
+  .video.flat { margin: 0 0 18px; display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+  .video.flat .vlink { margin: 0; }
+  .vlink.big { background: var(--panel); border: 1px solid var(--line); padding: 10px 14px; border-radius: 12px; }
+
+  /* notes */
+  .notes { margin-top: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  .notes h3 { margin: 0 0 8px; font-family: var(--display); font-size: 18px; }
+  .notes textarea { width: 100%; min-height: 110px; resize: vertical; background: var(--bg); color: var(--text); border: 2px solid var(--line); border-radius: 12px; padding: 12px; font: 15px/1.6 var(--sans); outline: none; }
+  .notes textarea:focus { border-color: var(--accent); }
+  .notes small { color: var(--muted); font-size: 12px; }
+
+  /* dashboard */
+  .muted { color: var(--muted); font-weight: 500; font-size: 15px; font-family: var(--sans); }
+  .chart { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; align-items: end; height: 220px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+  .chart .col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
+  .chart .bar-v { width: 100%; max-width: 46px; min-height: 4px; border-radius: 10px 10px 4px 4px; background: linear-gradient(180deg, var(--signal), var(--accent)); transition: height .5s; }
+  .chart .val { font-family: var(--mono); font-size: 12px; font-weight: 700; }
+  .chart .lab { font-size: 13px; font-weight: 700; }
+  .chart .min { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  .badge { text-align: center; padding: 16px 12px; border: 1px dashed var(--line); border-radius: 16px; background: var(--panel); opacity: .7; }
+  .badge.on { opacity: 1; border: 2px solid var(--signal); box-shadow: 0 4px 0 color-mix(in srgb, var(--signal) 55%, transparent); }
+  .badge .bi { font-size: 34px; }
+  .badge b { display: block; font-family: var(--display); }
+  .badge span { color: var(--muted); font-size: 12px; }
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+  table.log { width: 100%; border-collapse: collapse; font-size: 15px; }
+  table.log th, table.log td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); }
+  table.log th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+  table.log tr:last-child td { border-bottom: none; }
+  .empty { padding: 18px; border: 2px dashed var(--line); border-radius: 14px; color: var(--muted); }
+  ul.logins { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  ul.logins li { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; display: flex; justify-content: space-between; }
+  ul.logins span { color: var(--muted); font-size: 13px; }
+
+  @media (max-width: 900px) {
+    .today { grid-template-columns: 1fr; }
+    .today > div + div { border-left: none; border-top: 1px solid var(--line); }
+    .t-time { font-size: 44px; }
+  }
+  .t-actions .btn, .t-actions a { white-space: nowrap; }
+</style>
+</head>
+<body class="locked">
+
+<div class="auth" id="auth">
+  <div class="auth-card">
+    <div class="brand">dev<span class="dot">.</span><span class="code">code</span></div>
+    <div class="sub">Sign in to continue your AI learning path</div>
+    <div class="tabs"><button type="button" id="tab-in" class="on">Sign in</button><button type="button" id="tab-up">Create account</button></div>
+    <form id="auth-form" novalidate>
+      <div class="up-only hidden"><label for="a-name">Your name</label><input type="text" id="a-name" autocomplete="name" placeholder="Ada Lovelace"></div>
+      <label for="a-email">Email</label><input type="email" id="a-email" autocomplete="email" placeholder="you@example.com">
+      <label for="a-pw">Password</label>
+      <div class="pw"><input type="password" id="a-pw" autocomplete="current-password" placeholder="At least 8 characters"><button type="button" id="pw-eye" aria-label="Show password">👁</button></div>
+      <div class="up-only hidden"><div class="meter"><div id="meter"></div></div>
+        <label for="a-pw2">Confirm password</label><input type="password" id="a-pw2" autocomplete="new-password"></div>
+      <label class="check"><input type="checkbox" id="a-remember" checked> Keep me signed in on this device</label>
+      <button class="btn" id="auth-go" type="submit">Sign in →</button>
+      <div class="err" id="auth-err" role="alert"></div>
+    </form>
+    <p class="fine">🔒 Accounts are stored privately in this browser only. Passwords are hashed, never saved as plain text.</p>
+  </div>
+</div>
+
+<div id="read-bar"></div>
+<header class="top">
+  <div style="display:flex;align-items:center;gap:10px">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <div class="brand" id="brand">dev<span class="dot">.</span><span class="code">code</span></div>
+  </div>
+  <div class="top-right">
+    <span class="chip clock" id="clock-chip" title="Your local date and time">--</span>
+    <button class="chip focus" id="focus-btn" type="button">▶ Study</button>
+    <span class="chip" id="progress-chip">0 / 0 done</span>
+    <span class="chip xp" id="xp-chip">★ 0 xp</span>
+    <span class="chip streak" id="streak-chip" title="Days in a row you studied">🔥 0</span>
+    <button class="icon-btn" id="speak-toggle" title="Read pages aloud">🔊</button>
+    <button class="icon-btn" id="theme-btn" title="Switch light or dark theme">☀️</button>
+    <div class="user"><button class="avatar" id="avatar" aria-label="Account menu"></button>
+      <div class="umenu hidden" id="umenu"><div class="who"><b id="u-name"></b><span id="u-email"></span></div>
+        <button id="reset-btn">↺ Reset my progress</button><button id="logout-btn">⎋ Sign out</button></div></div>
+  </div>
+</header>
+
+<div class="app">
+  <nav class="side" id="side"></nav>
+  <main class="content" id="main"></main>
+</div>
+
+<button class="voice-fab" id="voice-fab" title="Ask dev.code a question by voice or text">🎙</button>
+<div class="voice-panel hidden" id="voice-panel">
+  <h4>Ask dev.code</h4>
+  <p class="s" id="voice-hint">Type a question, or press the mic and speak. I'll find the best lesson and read it aloud.</p>
+  <div class="row">
+    <input id="voice-q" type="text" placeholder="e.g. what is overfitting?">
+    <button class="icon-btn" id="mic" title="Speak">🎤</button>
+  </div>
+  <div class="reply" id="voice-reply"></div>
+</div>
+
+<script>
+// =====================================================================
+// CONTENT
+// Each topic has pages. Each page: id, title, summary (used for voice answers),
+// html (lesson body), code (runnable Python, optional), exercise {q, a}.
+// To add a topic or page, copy an object and edit it.
+// =====================================================================
+const TOPICS = [
+{
+  id: "python", name: "Python", icon: "🐍", color: "#5eead4",
+  desc: "Core Python every AI engineer uses daily.",
+  pages: [
+  { id: "py-intro", title: "Python Intro", summary: "Python is a readable language used for AI, data, web and automation. Run code with python file.py.",
+    html: `<p>Python is the most common language for AI. Its syntax is readable, and libraries such as NumPy, pandas, PyTorch and FastAPI do the heavy lifting.</p>
+      <div class="note tip"><b>Tip:</b> indentation matters in Python. Four spaces mark a block of code.</div>
+      <h2>Your first program</h2><p>Use <code>print()</code> to show output.</p>`,
+    code: "print('Hello, AI engineer!')\nprint(2 + 3 * 4)",
+    exercise: { q: "What does print(7 * 6) show?", a: "42" } },
+  { id: "py-vars", title: "Variables and Types", summary: "A variable is a name for a value. Python types include int, float, str, bool. Use type() to check.",
+    html: `<p>A variable is a name that holds a value. Python infers the type automatically.</p>
+      <h2>Common types</h2><ul><li><code>int</code>: whole numbers</li><li><code>float</code>: decimals</li><li><code>str</code>: text</li><li><code>bool</code>: True or False</li></ul>`,
+    code: "x = 3\nname = 'Ada'\nscore = 0.95\nprint(type(x), type(name), type(score))",
+    exercise: { q: "What does type(3.5) return? (answer with the type name)", a: "float" } },
+  { id: "py-lists", title: "Lists, Dicts and Loops", summary: "Lists hold ordered items. Dicts map keys to values. For loops repeat code for each item.",
+    html: `<p>Lists store ordered items; dictionaries store key-value pairs. Loops and comprehensions process them.</p>
+      <h2>Comprehension</h2><p>A comprehension writes a loop in one line, for example <code>[n*n for n in range(5)]</code>.</p>`,
+    code: "losses = [0.9, 0.5, 0.2]\nfor i, loss in enumerate(losses):\n    print('epoch', i, 'loss', loss)\nprint([n*n for n in range(5)])",
+    exercise: { q: "How many items does [1, 2, 3, 4] contain?", a: "4" } },
+  { id: "py-func", title: "Functions", summary: "Functions package reusable logic. Use def to define one, and return to send a result back.",
+    html: `<p>Functions let you name a piece of logic and reuse it. <code>return</code> sends a value back.</p>`,
+    code: "def accuracy(correct, total):\n    return correct / total\n\nprint(accuracy(90, 100))",
+    exercise: { q: "Which keyword sends a value back from a function?", a: "return" } },
+  { id: "py-classes", title: "Classes and Objects", summary: "Classes group data and methods. __init__ runs when an object is created. Most ML models are classes.",
+    html: `<p>A class is a blueprint. An object is an instance of that blueprint. ML frameworks use classes for models, layers and datasets.</p>`,
+    code: "class Model:\n    def __init__(self, name):\n        self.name = name\n    def describe(self):\n        return f'Model: {self.name}'\n\nprint(Model('tiny-gpt').describe())",
+    exercise: { q: "Which method runs automatically when an object is created?", a: "__init__" } }
+  ]
+},
+{
+  id: "data", name: "Data Science", icon: "📊", color: "#7aa2ff",
+  desc: "NumPy, pandas and clean data. Every model starts here.",
+  pages: [
+  { id: "np-arrays", title: "NumPy Arrays", summary: "NumPy arrays hold numbers and run maths on whole arrays at once. Avoid slow Python loops over big data.",
+    html: `<p>NumPy is the foundation of scientific Python. Vectorised operations run in optimised C code.</p>`,
+    code: "import numpy as np\na = np.array([1, 2, 3])\nprint(a * 10)\nprint('mean', a.mean(), 'shape', a.shape)",
+    exercise: { q: "What is the mean of [2, 4]?", a: "3" } },
+  { id: "pandas", title: "pandas DataFrames", summary: "A DataFrame is a table with named columns. Use groupby to summarise rows by a column.",
+    html: `<p>A DataFrame is a table. You filter, group and summarise it in a few readable lines.</p>`,
+    code: "import pandas as pd\ndf = pd.DataFrame({'model': ['a','b','a'], 'acc': [0.9, 0.7, 0.8]})\nprint(df.groupby('model')['acc'].mean())",
+    exercise: { q: "Which pandas method groups rows by a column?", a: "groupby" } },
+  { id: "leakage", title: "Train/Test Split and Leakage", summary: "Split data before analysing it. Leakage means test information leaks into training and inflates scores.",
+    html: `<div class="note warn"><b>Leakage</b> is one of the most common silent mistakes in ML. Scores look great and fail in production.</div>`,
+    code: "import random\ndata = list(range(100))\nrandom.seed(0)\nrandom.shuffle(data)\ntrain, test = data[:80], data[80:]\nprint(len(train), len(test))",
+    exercise: { q: "Which set should judge a model fairly: training or test?", a: "test" } }
+  ]
+},
+{
+  id: "ml", name: "Machine Learning", icon: "📈", color: "#f472b6",
+  desc: "Models that learn patterns from data.",
+  pages: [
+  { id: "ml-supervised", title: "Supervised Learning", summary: "Supervised learning uses features and labels. The model learns a mapping to predict labels for new inputs.",
+    html: `<p>You give the model features (inputs) and labels (correct outputs). It learns to predict labels for new data.</p>`,
+    code: "X = [[1], [2], [3], [4]]\ny = [2, 4, 6, 8]  # hidden rule: y = 2x\nprint('examples:', len(X))",
+    exercise: { q: "Is predicting house prices from labelled sales data supervised or unsupervised?", a: "supervised" } },
+  { id: "ml-gd", title: "Loss and Gradient Descent", summary: "A loss function measures error. Gradient descent moves weights against the gradient to reduce the loss.",
+    html: `<p>Training means minimising a loss function. Gradient descent takes small steps downhill.</p>`,
+    code: "w = 0.0\nlr = 0.1\nfor step in range(20):\n    grad = 2 * (w - 3)\n    w -= lr * grad\nprint('w approaches 3:', round(w, 3))",
+    exercise: { q: "Does gradient descent move the weights with or against the gradient?", a: "against" } },
+  { id: "ml-overfit", title: "Overfitting", summary: "Overfitting means a model memorised training data and generalises poorly. Fix with more data, regularisation or simpler models.",
+    html: `<p>A big gap between training and test accuracy is the warning sign.</p>`,
+    code: "train_acc, test_acc = 0.99, 0.62\ngap = train_acc - test_acc\nprint('gap', round(gap, 2), 'overfitting' if gap > 0.1 else 'ok')",
+    exercise: { q: "What is it called when a model memorises training data and generalises poorly?", a: "overfitting" } },
+  { id: "ml-metrics", title: "Evaluation Metrics", summary: "Accuracy, precision, recall and F1 score a classifier. Pick the metric that matches the cost of mistakes.",
+    html: `<p>Accuracy can mislead on imbalanced data. Precision is how many predicted positives are right; recall is how many real positives you found.</p>`,
+    code: "tp, fp, fn = 8, 2, 4\nprecision = tp / (tp + fp)\nrecall = tp / (tp + fn)\nprint('precision', round(precision, 2), 'recall', round(recall, 2))",
+    exercise: { q: "Which metric measures how many real positives you found: precision or recall?", a: "recall" } }
+  ]
+},
+{
+  id: "dl", name: "Deep Learning", icon: "🧬", color: "#fbbf24",
+  desc: "Neural networks, backprop and PyTorch.",
+  pages: [
+  { id: "dl-neuron", title: "Neurons and Activations", summary: "A neuron multiplies inputs by weights, adds a bias and applies an activation like ReLU. Stacking layers learns complex patterns.",
+    html: `<p>Each neuron computes a weighted sum and passes it through a non-linear activation such as ReLU.</p>`,
+    code: "import numpy as np\ndef relu(x):\n    return np.maximum(0, x)\nprint(relu(np.array([-2.0, 0.5, 3.0])))",
+    exercise: { q: "What does ReLU return for a negative input?", a: "0" } },
+  { id: "dl-backprop", title: "Backpropagation", summary: "Backpropagation uses the chain rule to find each weight's contribution to the error, then updates weights.",
+    html: `<p>Frameworks like PyTorch compute gradients automatically, so you only write the forward pass.</p>`,
+    code: "import torch\nw = torch.tensor(2.0, requires_grad=True)\nloss = (w * 3 - 6) ** 2\nloss.backward()\nprint('grad', w.grad.item())",
+    exercise: { q: "Which rule from calculus does backpropagation rely on?", a: "chain rule" } },
+  { id: "dl-attention", title: "Attention and Transformers", summary: "Attention lets each token weigh other tokens. Transformers stack attention layers and power modern LLMs.",
+    html: `<p>The transformer paper, Attention Is All You Need (2017), introduced this architecture.</p>`,
+    code: "import numpy as np\nscores = np.array([2.0, 1.0, 0.1])\nweights = np.exp(scores) / np.exp(scores).sum()\nprint(np.round(weights, 3))",
+    exercise: { q: "What word in the transformer paper's title is the key idea?", a: "attention" } }
+  ]
+},
+{
+  id: "llm", name: "LLMs & Prompting", icon: "🧠", color: "#a78bfa",
+  desc: "How language models work and how to prompt them well.",
+  pages: [
+  { id: "llm-tokens", title: "Tokens and Next-Token Prediction", summary: "LLMs split text into tokens and predict the next token repeatedly. Longer outputs cost more.",
+    html: `<p>Cost and latency scale with the number of tokens, both input and output.</p>`,
+    code: "text = 'Machine learning is fun'\nprint(len(text.split()), 'words (real tokenizers use subwords)')",
+    exercise: { q: "Does an LLM predict the next token or the whole answer at once?", a: "next token" } },
+  { id: "llm-prompt", title: "Prompting Basics", summary: "A reliable prompt states the role, the task, the context and the output format. Few-shot examples improve results.",
+    html: `<div class="note tip"><b>Structure:</b> role, task, context, format, constraints.</div>`,
+    code: "prompt = '''You are a Python tutor.\nExplain list comprehensions in 3 sentences.\nInclude one example.'''\nprint(prompt)",
+    exercise: { q: "Name one thing a good prompt should specify besides the task.", a: "format" } },
+  { id: "llm-temp", title: "Temperature", summary: "Temperature controls randomness. Low temperature is focused and repeatable, high is more varied. Use low values for code.",
+    html: `<p>Temperature rescales the probabilities before sampling the next token.</p>`,
+    code: "import math\ndef soft(logits, t):\n    e = [math.exp(l / t) for l in logits]\n    s = sum(e)\n    return [round(x / s, 3) for x in e]\nprint('t=0.5', soft([2,1,0], 0.5))\nprint('t=2.0', soft([2,1,0], 2.0))",
+    exercise: { q: "Which setting makes output more focused: low or high temperature?", a: "low" } }
+  ]
+},
+{
+  id: "rag", name: "RAG & Agents", icon: "🔎", color: "#fb923c",
+  desc: "Connect models to your data and tools.",
+  pages: [
+  { id: "rag-basic", title: "Retrieval-Augmented Generation", summary: "RAG retrieves relevant documents and adds them to the prompt so the model answers from your data.",
+    html: `<p>RAG reduces hallucinations and keeps answers current without retraining.</p>`,
+    code: "docs = {'refund': 'Refunds take 5 business days.'}\nprompt = 'Answer using only this: ' + docs['refund']\nprint(prompt)",
+    exercise: { q: "What does the R in RAG stand for?", a: "retrieval" } },
+  { id: "rag-embed", title: "Embeddings and Similarity", summary: "Embeddings turn text into vectors. Cosine similarity compares vector direction to find related text.",
+    html: `<p>Vector search is the engine behind most RAG systems.</p>`,
+    code: "import math\ndef cosine(a, b):\n    dot = sum(x*y for x, y in zip(a, b))\n    return dot / (math.sqrt(sum(x*x for x in a)) * math.sqrt(sum(y*y for y in b)))\nprint(round(cosine([1, 0], [0.9, 0.1]), 3))",
+    exercise: { q: "What similarity measure compares the direction of two vectors?", a: "cosine" } },
+  { id: "agents", title: "Tool Use and Agents", summary: "An agent is a model in a loop that chooses actions, calls tools, reads results and continues until the task is done.",
+    html: `<div class="note warn"><b>Safety:</b> limit what tools can do and log every step.</div>`,
+    code: "tools = {'add': lambda a, b: a + b}\naction = {'tool': 'add', 'args': [2, 3]}\nprint('tool result:', tools[action['tool']](*action['args']))",
+    exercise: { q: "What do you call a model that loops, calls tools and continues until a task is done?", a: "agent" } }
+  ]
+},
+{
+  id: "deploy", name: "AI Engineering", icon: "🚀", color: "#34d399",
+  desc: "APIs, containers, evaluation and shipping.",
+  pages: [
+  { id: "api-keys", title: "Calling a Model API", summary: "Apps call hosted models over HTTP with an API key. Store the key in an environment variable, never in code.",
+    html: `<div class="note warn"><b>Never</b> commit API keys to GitHub.</div>`,
+    code: "import os\nkey = os.environ.get('API_KEY')\nprint('key found' if key else 'set API_KEY in your environment first')",
+    exercise: { q: "Where should you store an API key: in code or in an environment variable?", a: "environment variable" } },
+  { id: "evals", title: "Evaluation (Evals)", summary: "Evals are test cases with expected outputs. Run them on every prompt or model change to know if things improved.",
+    html: `<p>Without evals you are guessing. Start with 20 representative cases and grow the set.</p>`,
+    code: "cases = [('2+2', '4'), ('capital of France', 'Paris')]\nanswers = {'2+2': '4', 'capital of France': 'Paris'}\npassed = sum(answers[q] == a for q, a in cases)\nprint(f'{passed}/{len(cases)} passed')",
+    exercise: { q: "What do you call a test set used to score a model on each change?", a: "evals" } },
+  { id: "api-docker", title: "APIs and Docker", summary: "FastAPI exposes a model as an endpoint. Docker packages code and dependencies so it runs the same everywhere.",
+    html: `<p>Typical flow: write an endpoint, containerise it, deploy it to a cloud service.</p>`,
+    code: "# FastAPI idea (run separately):\n# @app.post('/predict')\n# def predict(text: str):\n#     return {'label': 'positive'}\nprint('endpoint and container recipe ready')",
+    exercise: { q: "What does Docker package together with your code?", a: "dependencies" } }
+  ]
+},
+{
+  id: "git", name: "Git & Terminal", icon: "🌿", color: "#f87171",
+  desc: "Track changes, work in branches and keep secrets out of your repo.",
+  pages: [
+  { id: "git-basics", title: "Git Basics", summary: "Git saves snapshots called commits. The core loop is git add, git commit, then git push.",
+    html: `<p>Stage the files you want with <code>git add</code>, save a snapshot with <code>git commit -m "message"</code>, and share it with <code>git push</code>.</p><div class="note tip"><b>Tip:</b> write commit messages in the present tense, like "add training loop".</div>`,
+    code: "history = []\ndef commit(msg):\n    history.append(msg)\ncommit('init')\ncommit('add model')\nprint(len(history), 'commits:', history)",
+    exercise: { q: "Which command stages files for the next commit?", a: "git add" } },
+  { id: "git-branch", title: "Branches and Merging", summary: "A branch is an isolated line of development. You merge it back when the work is ready.",
+    html: `<p>Create a branch with <code>git switch -c feature</code>, commit freely, then merge it into <code>main</code> through a pull request.</p>`,
+    code: "branches = {'main': ['init'], 'feature': ['init', 'add chart']}\nbranches['main'] = branches['feature']\nprint('merged main:', branches['main'])",
+    exercise: { q: "What do you call an isolated line of development in Git?", a: "branch" } },
+  { id: "git-ignore", title: ".gitignore and Secrets", summary: "The .gitignore file lists paths Git must not track, such as .env files, API keys and virtual environments.",
+    html: `<div class="note warn"><b>Warning:</b> a key pushed to GitHub is public forever. Rotate it if it ever leaks.</div>`,
+    code: "ignore = ['.env', '__pycache__/', 'venv/']\nfor f in ['app.py', '.env']:\n    print(f, 'ignored' if f in ignore else 'tracked')",
+    exercise: { q: "Which file lists paths Git should not track?", a: ".gitignore" } }
+  ]
+},
+{
+  id: "sql", name: "SQL & Databases", icon: "🗄️", color: "#38bdf8",
+  desc: "Query data with SQL, the language behind most real products.",
+  pages: [
+  { id: "sql-select", title: "SELECT and WHERE", summary: "SELECT reads columns from a table and WHERE keeps only the rows that match a condition.",
+    html: `<p>Pattern: <code>SELECT columns FROM table WHERE condition</code>. This runs in real SQLite below.</p>`,
+    code: "import sqlite3\ndb = sqlite3.connect(':memory:')\ndb.execute('create table users(name text, age int)')\ndb.executemany('insert into users values (?, ?)', [('Ada', 36), ('Linus', 28), ('Grace', 45)])\nfor row in db.execute('select name from users where age > 30'):\n    print(row[0])",
+    exercise: { q: "Which clause filters rows: WHERE or ORDER BY?", a: "where" } },
+  { id: "sql-join", title: "JOINs and GROUP BY", summary: "JOIN combines rows from two tables on a shared key. GROUP BY summarises rows with functions like SUM and COUNT.",
+    html: `<p>Use a join to connect users with their orders, then group to total them.</p>`,
+    code: "import sqlite3\ndb = sqlite3.connect(':memory:')\ndb.executescript(\"create table u(id int, name text); create table o(uid int, total real); insert into u values (1,'Ada'),(2,'Linus'); insert into o values (1,10),(1,15),(2,7);\")\nq = 'select name, sum(total) from u join o on u.id = o.uid group by name'\nprint(list(db.execute(q)))",
+    exercise: { q: "Which keyword combines rows from two tables?", a: "join" } },
+  { id: "sql-index", title: "Indexes", summary: "An index is a data structure that speeds up lookups on a column, at the cost of slower writes and more storage.",
+    html: `<p>Index columns you filter or join on often. Do not index everything.</p>`,
+    code: "import sqlite3\ndb = sqlite3.connect(':memory:')\ndb.execute('create table t(a int)')\ndb.execute('create index idx_a on t(a)')\nprint([r[1] for r in db.execute('pragma index_list(t)')])",
+    exercise: { q: "What structure speeds up lookups on a column?", a: "index" } }
+  ]
+},
+{
+  id: "math", name: "Math for AI", icon: "📐", color: "#c084fc",
+  desc: "The vectors, probability and statistics behind every model.",
+  pages: [
+  { id: "math-vec", title: "Vectors and Dot Product", summary: "A vector is a list of numbers. The dot product multiplies matching entries and sums them, measuring how aligned two vectors are.",
+    html: `<p>Embeddings, attention and neurons are all built from dot products.</p>`,
+    code: "a = [1, 2, 3]\nb = [4, 5, 6]\nprint('dot =', sum(x * y for x, y in zip(a, b)))",
+    exercise: { q: "What operation multiplies matching entries and sums them?", a: "dot product" } },
+  { id: "math-prob", title: "Probability and Bayes", summary: "Bayes theorem updates a belief when you see new evidence. It explains why a positive test for a rare disease is often a false alarm.",
+    html: `<p>Posterior = likelihood x prior / evidence.</p>`,
+    code: "p_d = 0.01\nsens = 0.9\nfp = 0.05\np_pos = sens * p_d + fp * (1 - p_d)\nprint('P(disease|positive) =', round(sens * p_d / p_pos, 3))",
+    exercise: { q: "What theorem updates beliefs with new evidence?", a: "bayes" } },
+  { id: "math-stats", title: "Mean, Variance and Std", summary: "Mean is the average, variance measures spread, and the standard deviation is the square root of variance.",
+    html: `<p>Standardising features to mean 0 and std 1 helps many models train faster.</p>`,
+    code: "import statistics as st\ndata = [2, 4, 4, 4, 5, 5, 7, 9]\nprint('mean', st.mean(data), 'std', st.pstdev(data))",
+    exercise: { q: "What is the square root of variance called?", a: "standard deviation" } }
+  ]
+},
+{
+  id: "cv", name: "Computer Vision", icon: "👁️", color: "#4ade80",
+  desc: "How machines see: pixels, convolutions and CNNs.",
+  pages: [
+  { id: "cv-pixels", title: "Images as Numbers", summary: "An image is a grid of numbers. Each pixel holds a brightness value, or three values for red, green and blue.",
+    html: `<p>A 224 x 224 colour image is an array of shape 224 x 224 x 3.</p>`,
+    code: "img = [[0, 128, 255], [64, 192, 32]]\nprint('shape', len(img), 'x', len(img[0]))\nprint('brightest', max(max(r) for r in img))",
+    exercise: { q: "What is a single image element called?", a: "pixel" } },
+  { id: "cv-conv", title: "Convolutions", summary: "A kernel is a small grid that slides over an image to detect features like edges.",
+    html: `<p>Each output value is the dot product of the kernel with the patch under it.</p>`,
+    code: "img = [1, 2, 3, 4, 5]\nk = [1, 0, -1]\nout = [sum(img[i + j] * k[j] for j in range(3)) for i in range(3)]\nprint(out)",
+    exercise: { q: "What small grid slides over an image to detect features?", a: "kernel" } },
+  { id: "cv-cnn", title: "CNNs and Transfer Learning", summary: "CNNs stack convolution and pooling layers. Transfer learning reuses a pretrained model for a new task with little data.",
+    html: `<div class="note tip"><b>Tip:</b> start from a pretrained model instead of training from scratch.</div>`,
+    code: "layers = ['conv', 'pool', 'conv', 'pool', 'dense']\nprint(' -> '.join(layers))",
+    exercise: { q: "Reusing a pretrained model for a new task is called what?", a: "transfer learning" } }
+  ]
+},
+{
+  id: "nlp", name: "Natural Language Processing", icon: "💬", color: "#22d3ee",
+  desc: "How computers read text: tokens, TF-IDF and sentiment.",
+  pages: [
+  { id: "nlp-tokens", title: "Tokenization and Word Counts", summary: "Tokenization splits text into small pieces. Counting those pieces is the first step of most text models.",
+    html: `<p>Computers cannot read sentences, only numbers. The first step is to split text into <b>tokens</b> (words or word pieces) and count them.</p><div class="note tip"><b>Tip:</b> lowercase the text first so "Learning" and "learning" count as the same token.</div>`,
+    code: "import re\nfrom collections import Counter\ntext = 'Machine learning is fun. Learning is fun!'\ntokens = re.findall(r'[a-z]+', text.lower())\nprint(tokens)\nprint(Counter(tokens).most_common(3))",
+    exercise: { q: "What is the name for splitting text into small pieces for a model?", a: "tokenization", alt: ["tokenisation", "tokenizing"] } },
+  { id: "nlp-tfidf", title: "TF-IDF: Which Words Matter", summary: "TF-IDF scores a word high when it is frequent in one document but rare across all documents.",
+    html: `<p>Common words like "is" tell you little. TF-IDF multiplies how often a word appears in a document (TF) by how rare it is across documents (IDF).</p>`,
+    code: "import math\ndocs = [['ai', 'is', 'fun'], ['ai', 'needs', 'data'], ['cats', 'are', 'fun']]\ndef tf(t, d): return d.count(t) / len(d)\ndef idf(t): return math.log(len(docs) / sum(t in d for d in docs))\nfor w in ['ai', 'fun', 'cats']:\n    print(w, round(tf(w, docs[0]) * idf(w), 3))",
+    exercise: { q: "What does the IDF part of TF-IDF measure: how rare a word is, or how long a document is?", a: "how rare a word is", alt: ["rare", "rarity"] } },
+  { id: "nlp-sentiment", title: "Sentiment Analysis", summary: "Sentiment analysis decides if text is positive or negative. A simple version counts positive and negative words.",
+    html: `<p>Real systems use trained models, but a word-list score shows the idea: add points for positive words, subtract for negative ones.</p>`,
+    code: "pos = {'great', 'love', 'good', 'fun'}\nneg = {'bad', 'hate', 'boring', 'slow'}\ndef score(s):\n    w = s.lower().split()\n    return sum(x in pos for x in w) - sum(x in neg for x in w)\nfor s in ['I love this fun course', 'slow and boring']:\n    print(s, '->', score(s))",
+    exercise: { q: "A review with a score of -2 is positive or negative?", a: "negative" } }
+  ]
+},
+{
+  id: "genai", name: "Generative AI", icon: "🎨", color: "#fb7185",
+  desc: "How models create text, images and more from noise.",
+  pages: [
+  { id: "gen-intro", title: "What Generative Models Do", summary: "A generative model learns a probability distribution and samples new examples from it.",
+    html: `<p>Instead of labelling data, a generative model learns what data looks like, then draws new samples. Chat models pick the next word from a probability list.</p>`,
+    code: "import random\nrandom.seed(1)\nprobs = {'cat': 0.6, 'dog': 0.3, 'fish': 0.1}\nwords = list(probs)\nprint([random.choices(words, weights=list(probs.values()))[0] for _ in range(8)])",
+    exercise: { q: "A generative model samples new data from what: a probability distribution or a spreadsheet?", a: "probability distribution", alt: ["distribution"] } },
+  { id: "gen-diffusion", title: "Diffusion Models", summary: "Diffusion models learn to remove noise step by step. Starting from pure noise, they gradually reveal an image.",
+    html: `<p>Training adds noise to real images and teaches the model to undo it. At generation time the model starts from random noise and denoises it, step by step, into a new image.</p>`,
+    code: "import random\nrandom.seed(0)\nsignal = [1.0, 2.0, 3.0, 2.0, 1.0]\nfor noise in [0.0, 0.5, 2.0]:\n    noisy = [round(s + random.gauss(0, noise), 2) for s in signal]\n    print('noise', noise, noisy)",
+    exercise: { q: "Diffusion models learn to remove what from data?", a: "noise" } },
+  { id: "gen-gan", title: "GANs: Generator vs Discriminator", summary: "A GAN trains two networks against each other: a generator makes fakes and a discriminator spots them.",
+    html: `<p>The generator tries to fool the discriminator. As the discriminator gets better, the generator must make more realistic output.</p>`,
+    code: "real = 5.0\nfake = 0.0\nfor step in range(30):\n    fake += 0.2 * (real - fake)   # generator learns to copy real data\nprint('generator output:', round(fake, 2), 'real data is', real)",
+    exercise: { q: "In a GAN, which network makes the fake samples?", a: "generator" } }
+  ]
+},
+{
+  id: "rl", name: "Reinforcement Learning", icon: "🎮", color: "#84cc16",
+  desc: "Agents that learn by trial, error and reward.",
+  pages: [
+  { id: "rl-basics", title: "Agent, Environment, Reward", summary: "An agent takes actions in an environment and gets rewards. It learns to pick actions that earn more reward.",
+    html: `<p>No labels here. The agent tries things, sees the reward, and slowly learns a strategy (a <b>policy</b>) that earns the most reward.</p>`,
+    code: "import random\nrandom.seed(2)\ntotal = 0\nfor step in range(5):\n    action = random.choice(['left', 'right'])\n    reward = 1 if action == 'right' else 0\n    total += reward\n    print(step, action, 'reward', reward)\nprint('total reward:', total)",
+    exercise: { q: "What does an agent receive after each action: a reward or a label?", a: "reward" } },
+  { id: "rl-qlearning", title: "Q-Learning in a Corridor", summary: "Q-learning stores a value for every state and action, and updates it from the reward it observes.",
+    html: `<p>This agent starts at the left end of a 5-cell corridor. Reaching the right end gives a reward. After training, the best action in every cell should be "right".</p>`,
+    code: "import random\nrandom.seed(0)\nn = 5\nQ = [[0.0, 0.0] for _ in range(n)]   # [left, right]\nalpha, gamma, eps = 0.5, 0.9, 0.3\nfor episode in range(200):\n    s = 0\n    while s != n - 1:\n        a = random.randrange(2) if random.random() < eps else (0 if Q[s][0] > Q[s][1] else 1)\n        s2 = max(0, s - 1) if a == 0 else s + 1\n        r = 1.0 if s2 == n - 1 else 0.0\n        Q[s][a] += alpha * (r + gamma * max(Q[s2]) - Q[s][a])\n        s = s2\nprint(['right' if q[1] >= q[0] else 'left' for q in Q[:-1]])",
+    exercise: { q: "What does the letter Q in Q-learning stand for: quality or quantity?", a: "quality" } },
+  { id: "rl-rlhf", title: "RLHF: Learning from Human Feedback", summary: "RLHF trains a reward model from human preferences, then uses it to steer a language model toward better answers.",
+    html: `<p>People rank pairs of answers. A reward model learns those preferences and gives chat models a score to improve against.</p>`,
+    code: "answers = {'helpful clear answer': 0.9, 'rude answer': 0.1, 'off-topic answer': 0.3}\nbest = max(answers, key=answers.get)\nprint('reward model prefers:', best)",
+    exercise: { q: "In RLHF, the H stands for what kind of feedback?", a: "human" } }
+  ]
+},
+{
+  id: "ft", name: "Fine-tuning & Training", icon: "🛠️", color: "#e879f9",
+  desc: "Pretraining, LoRA and preparing data for your own model.",
+  pages: [
+  { id: "ft-pretrain", title: "Pretraining vs Fine-tuning", summary: "Pretraining teaches a model language from huge text. Fine-tuning adapts it to a task using a small, focused dataset.",
+    html: `<p>Pretraining is expensive and done once by big labs. Fine-tuning is cheap and lets you teach a model your format, tone or domain.</p>`,
+    code: "base = {'knows_language': True, 'follows_instructions': False}\ntuned = dict(base, follows_instructions=True)\nprint('base :', base)\nprint('tuned:', tuned)",
+    exercise: { q: "Which step is cheaper and task-specific: pretraining or fine-tuning?", a: "fine-tuning", alt: ["finetuning", "fine tuning"] } },
+  { id: "ft-lora", title: "LoRA: Cheap Fine-tuning", summary: "LoRA trains two small matrices instead of the full weight matrix, cutting trainable parameters by a huge factor.",
+    html: `<p>Instead of updating a d x d matrix, LoRA learns two thin matrices of rank r. You train far fewer numbers and the result is a small add-on file.</p>`,
+    code: "d = 4096\nr = 8\nfull = d * d\nlora = 2 * d * r\nprint('full update:', full)\nprint('LoRA update:', lora)\nprint('ratio:', round(full / lora), 'x fewer')",
+    exercise: { q: "What does the L in LoRA stand for: low or large?", a: "low" } },
+  { id: "ft-data", title: "Preparing Training Data", summary: "Good fine-tuning data is clean, consistent and in a fixed format such as instruction, input and output.",
+    html: `<div class="note warn"><b>Rule:</b> a small clean dataset beats a big messy one. Remove duplicates and wrong answers before training.</div>`,
+    code: "import json\nrow = {'instruction': 'Summarise in one line', 'input': 'Python is a readable language.', 'output': 'Python is easy to read.'}\nprint(json.dumps(row))",
+    exercise: { q: "Which matters more for fine-tuning data: quality or quantity?", a: "quality" } }
+  ]
+},
+{
+  id: "safety", name: "AI Safety & Ethics", icon: "🛡️", color: "#2dd4bf",
+  desc: "Bias, hallucinations and building AI people can trust.",
+  pages: [
+  { id: "safe-bias", title: "Bias in Data and Models", summary: "Models copy patterns in their data. If groups are treated unevenly in the data, the model will be too.",
+    html: `<p>Check performance for each group, not only the overall average. A good average can hide a group the model fails.</p>`,
+    code: "people = [('A', 0.9), ('A', 0.8), ('B', 0.4), ('B', 0.5)]\nby = {}\nfor g, s in people:\n    by.setdefault(g, []).append(s)\nfor g, v in by.items():\n    print(g, round(sum(v) / len(v), 2))",
+    exercise: { q: "Should you check model results for each group or only the overall average?", a: "each group", alt: ["every group", "per group", "groups"] } },
+  { id: "safe-halluc", title: "Hallucinations and Verification", summary: "Language models can state false things confidently. Verify important claims against a trusted source.",
+    html: `<p>Models predict likely text, not true text. For anything that matters, add retrieval, citations and checks.</p>`,
+    code: "facts = {'capital of France': 'Paris'}\nclaim = ('capital of France', 'Lyon')\nprint('verified' if facts.get(claim[0]) == claim[1] else 'check this claim')",
+    exercise: { q: "What is it called when a model states something false with confidence?", a: "hallucination", alt: ["hallucinating"] } },
+  { id: "safe-align", title: "Alignment and Guardrails", summary: "Alignment means making a model do what people actually intend. Guardrails and red-teaming catch unsafe behaviour.",
+    html: `<p>Teams test models with tricky prompts (<b>red-teaming</b>), add input and output filters, and monitor real use.</p>`,
+    code: "banned = ['steal', 'attack']\ndef guard(prompt):\n    return 'blocked' if any(b in prompt.lower() for b in banned) else 'allowed'\nprint(guard('How do I bake bread?'), '|', guard('how to steal a car'))",
+    exercise: { q: "What is testing a model with tricky or hostile prompts called?", a: "red teaming", alt: ["red-teaming", "redteaming"] } }
+  ]
+}
+];
+
+// Courses that lead to AI. Links point to the official course pages.
+const COURSES = [
+  { group: "Start here: Python", color: "#5eead4", items: [
+    ["Python.org Beginner's Guide", "Official Python tutorial, free", "https://docs.python.org/3/tutorial/"],
+    ["Harvard CS50's Introduction to Programming with Python", "Free, self-paced, edX", "https://pll.harvard.edu/course/cs50-introduction-programming-python"],
+    ["Kaggle Learn: Python", "Short hands-on lessons, free", "https://www.kaggle.com/learn/python"] ] },
+  { group: "Data for AI", color: "#7aa2ff", items: [
+    ["Kaggle Learn: Pandas and Intro to Machine Learning", "Free micro-courses", "https://www.kaggle.com/learn"],
+    ["NumPy quickstart", "Official NumPy docs", "https://numpy.org/doc/stable/user/quickstart.html"] ] },
+  { group: "Machine Learning", color: "#f472b6", items: [
+    ["Machine Learning Specialization (Andrew Ng)", "DeepLearning.AI on Coursera, the classic path", "https://www.coursera.org/specializations/machine-learning-introduction"],
+    ["Google Machine Learning Crash Course", "Free, with exercises", "https://developers.google.com/machine-learning/crash-course"],
+    ["Fast.ai: Practical Deep Learning for Coders", "Free, top-down and hands-on", "https://course.fast.ai"] ] },
+  { group: "Deep Learning", color: "#fbbf24", items: [
+    ["Neural Networks: Zero to Hero (Andrej Karpathy)", "Free video series", "https://karpathy.ai/zero-to-hero.html"],
+    ["Deep Learning Specialization (Andrew Ng)", "DeepLearning.AI on Coursera", "https://www.coursera.org/specializations/deep-learning"],
+    ["PyTorch Tutorials", "Official, free", "https://pytorch.org/tutorials/"] ] },
+  { group: "LLMs and Generative AI", color: "#a78bfa", items: [
+    ["Hugging Face LLM Course", "Free, covers transformers and fine-tuning", "https://huggingface.co/learn/llm-course"],
+    ["DeepLearning.AI: short courses on LLMs and RAG", "Free short courses", "https://www.deeplearning.ai/short-courses/"],
+    ["Anthropic: Prompt engineering guide", "Official docs", "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"] ] },
+  { group: "AI Engineering and Deployment", color: "#34d399", items: [
+    ["FastAPI tutorial", "Official docs for building APIs", "https://fastapi.tiangolo.com/tutorial/"],
+    ["Docker Get Started", "Official guide", "https://docs.docker.com/get-started/"],
+    ["Full Stack Deep Learning", "Free lectures on shipping ML systems", "https://fullstackdeeplearning.com"] ] },
+  { group: "NLP, Generative AI, RL and Safety", color: "#fb7185", items: [
+    ["Hugging Face NLP Course", "Free, hands-on text models", "https://huggingface.co/learn/nlp-course"],
+    ["Hugging Face Diffusion Models Course", "Free, how image generators work", "https://huggingface.co/learn/diffusion-course"],
+    ["Hugging Face Deep RL Course", "Free, reinforcement learning with code", "https://huggingface.co/learn/deep-rl-course"],
+    ["Stanford CS224N", "NLP with deep learning, lectures online", "https://web.stanford.edu/class/cs224n/"],
+    ["AI Safety Fundamentals (BlueDot Impact)", "Free introductory courses on AI safety", "https://aisafetyfundamentals.com"] ] },
+  { group: "Git and SQL", color: "#38bdf8", items: [
+    ["Pro Git book", "Free, the official Git book", "https://git-scm.com/book"],
+    ["Learn Git Branching", "Interactive visual practice", "https://learngitbranching.js.org"],
+    ["SQLBolt", "Short interactive SQL lessons", "https://sqlbolt.com"],
+    ["Kaggle Learn: Intro to SQL", "Free micro-course", "https://www.kaggle.com/learn/intro-to-sql"] ] },
+  { group: "Math and Vision", color: "#c084fc", items: [
+    ["3Blue1Brown: Essence of Linear Algebra", "Visual intuition, free", "https://www.3blue1brown.com/topics/linear-algebra"],
+    ["Khan Academy: Statistics and probability", "Free, self-paced", "https://www.khanacademy.org/math/statistics-probability"],
+    ["Stanford CS231n", "Convolutional networks for visual recognition", "https://cs231n.github.io"],
+    ["Kaggle Learn: Computer Vision", "Free micro-course", "https://www.kaggle.com/learn/computer-vision"] ] }
+];
+
+// =====================================================================
+// APP
+// =====================================================================
+const USERS_KEY = "devcode-users", SESSION_KEY = "devcode-session", THEME_KEY = "devcode-theme";
+let done = new Set(), speakOn = false, me = null, data = null;
+const saveDone = () => saveData();
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+function saveData() {
+  if (!me) return;
+  data.done = [...done];
+  const diff = done.size - (data.prev || 0);
+  if (diff > 0) { const k = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Lagos" }); data.days[k] = (data.days[k] || 0) + diff; }
+  data.prev = done.size;
+  lsSet("devcode-data-" + me.email, data);
+}
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const ALL = TOPICS.flatMap(t => t.pages.map(p => ({ ...p, topic: t })));
+const pageById = id => ALL.find(p => p.id === id);
+const totalPages = ALL.length;
+
+// ---------- Routing (hash based, so back button works) ----------
+function route() {
+  if (!me) return;
+  const h = location.hash.replace(/^#\/?/, "");
+  if (!h) return home();
+  if (h === "courses") return courses();
+  if (h === "dashboard") return dashboardPage();
+  if (h === "certs") return certsPage();
+  if (h.startsWith("cert/")) return certPage(h.slice(5));
+  if (h.startsWith("topic/")) return topicPage(h.slice(6));
+  const p = pageById(h);
+  if (p) return lessonPage(p);
+  home();
+}
+window.addEventListener("hashchange", route);
+
+// ---------- Sidebar ----------
+function renderSide(activeId) {
+  const side = $("side");
+  side.innerHTML = `<h4>Start</h4>
+    <div class="group"><a class="group-title" href="#" style="text-decoration:none">🏠 Home</a></div>
+    <div class="group"><a class="group-title" href="#dashboard" style="text-decoration:none">📅 Dashboard</a></div>
+    <div class="group"><a class="group-title" href="#courses" style="text-decoration:none">🎓 AI Courses</a></div>
+    <div class="group"><a class="group-title" href="#certs" style="text-decoration:none">🏆 Certificates</a></div>
+    <h4>Tutorials</h4>` +
+    TOPICS.map(t => {
+      const open = t.pages.some(p => p.id === activeId) || TOPICS[0] === t ? " open" : "";
+      return `<div class="group${open}" data-topic="${t.id}">
+        <button class="group-title"><span>${t.icon} ${esc(t.name)}</span><span class="arrow">›</span></button>
+        <ul>${t.pages.map(p => `<li><a href="#${p.id}" class="${p.id === activeId ? "active" : ""}">
+          <span>${esc(p.title)}</span>${done.has(p.id) ? '<span class="tick">✓</span>' : ""}</a></li>`).join("")}</ul>
+      </div>`;
+    }).join("");
+  side.querySelectorAll(".group-title").forEach(btn => {
+    if (btn.tagName === "BUTTON") btn.onclick = () => btn.parentElement.classList.toggle("open");
+  });
+  side.querySelectorAll("a").forEach(a => a.addEventListener("click", () => side.classList.remove("open")));
+}
+
+function updateChips() {
+  $("progress-chip").textContent = `${done.size} / ${totalPages} done`;
+  $("xp-chip").textContent = `Lv ${Math.floor(done.size * 10 / 50) + 1} · ★ ${done.size * 10} xp`;
+  $("streak-chip").textContent = `🔥 ${data ? data.streak : 0}`;
+}
+
+function homeExtras() {
+  const last = pageById(data.lastPage), saved = data.bookmarks.map(pageById).filter(Boolean);
+  const next = last && !done.has(last.id) ? last : ALL.find(p => !done.has(p.id));
+  const card = next
+    ? `<div class="resume" data-go="${next.id}"><div><small>${next === last ? "Continue where you left off" : "Up next"}</small><b>${esc(next.title)}</b><br><span>${esc(next.topic.name)}</span></div><span class="go">Resume →</span></div>`
+    : `<div class="resume"><div><b>🎉 You finished every lesson!</b></div></div>`;
+  return card + (saved.length ? `<h2 class="sec">🔖 Saved lessons</h2><div class="results">${saved.map(p => `<div class="result" data-go="${p.id}"><b>${esc(p.title)}</b><small>${esc(p.topic.name)}</small></div>`).join("")}</div>` : "");
+}
+
+// ---------- Pages ----------
+function setMain(html) {
+  $("main").innerHTML = `<div class="page">${html}</div>`;
+  window.scrollTo(0, 0);
+}
+
+function pathStep(t, n) {
+  const d = t.pages.filter(p => done.has(p.id)).length, pct = Math.round(d / t.pages.length * 100), full = d === t.pages.length;
+  return `<div class="step${full ? " complete" : ""}" style="--c:${t.color}" data-go="topic/${t.id}" tabindex="0" role="link">
+    <div class="num">${full ? "✓" : n}</div>
+    <div><h3>${t.icon} ${esc(t.name)}</h3><p>${esc(t.desc)}</p><div class="bar"><div style="width:${pct}%"></div></div></div>
+    <div class="meta">${d} of ${t.pages.length} lessons</div></div>`;
+}
+
+function home() {
+  renderSide(null);
+  const pick = ids => ids.map(id => TOPICS.find(t => t.id === id)).filter(Boolean);
+  const core = pick(["python", "data", "ml", "dl", "llm", "rag", "deploy"]);
+  const deeper = pick(["nlp", "genai", "rl", "ft", "safety", "cv"]);
+  const alongside = pick(["git", "sql", "math"]);
+  setMain(`
+    <section class="hero"><canvas id="hero-net" aria-hidden="true"></canvas>
+      <div>
+        <h1>Learn AI engineering by <em>running real code</em></h1>
+        <p>${TOPICS.length} short tracks, from your first Python line to a deployed model. Every lesson has a video, code you run in the page, notes and a question that tells you if it stuck.</p>
+        <div class="cta">
+          <button class="btn" data-go="topic/python">Start with Python</button>
+          <button class="btn ghost" data-go="courses">Browse AI courses</button>
+        </div>
+      </div>
+      <div class="lab" aria-label="Interactive gradient descent demo">
+        <div class="lab-head"><span>train a model in 10 seconds</span><b>gradient descent</b></div>
+        <canvas id="lab-cv" role="img" aria-label="A loss curve with a ball rolling down toward the minimum"></canvas>
+        <div class="lab-ctl">
+          <label for="lab-lr"><span>learning rate</span><span id="lab-lr-v">0.20</span></label>
+          <input type="range" id="lab-lr" min="0.02" max="1.1" step="0.01" value="0.2">
+          <div class="lab-row"><button class="btn" id="lab-run">Train</button><button class="btn ghost" id="lab-reset">Reset</button><span id="lab-msg">drag the slider, then train</span></div>
+        </div>
+      </div>
+    </section>
+    ${ticker()}
+    ${todayStrip()}
+    <div class="stats">
+      <div class="stat"><b>${TOPICS.length}</b><span>topics</span></div>
+      <div class="stat"><b>${totalPages}</b><span>lessons</span></div>
+      <div class="stat"><b>${COURSES.reduce((n, g) => n + g.items.length, 0)}</b><span>recommended courses</span></div>
+      <div class="stat"><b>${done.size}</b><span>lessons you finished</span></div>
+    </div>
+    ${homeExtras()}
+    <div class="search">
+      <span aria-hidden="true">⌕</span>
+      <input id="search" type="text" aria-label="Search lessons" placeholder="Search all lessons, for example gradient, docker or prompt">
+    </div>
+    <div class="results" id="results"></div>
+    <h2 class="sec">Your path to AI engineer</h2>
+    <p class="sec-sub">Work through these seven in order. Each one builds on the last.</p>
+    <div class="path">${core.map((t, i) => pathStep(t, i + 1)).join("")}</div>
+    <h2 class="sec">Go deeper into AI</h2>
+    <p class="sec-sub">Language, images, agents that learn, custom models and building AI responsibly.</p>
+    <div class="path">${deeper.map(t => pathStep(t, t.icon)).join("")}</div>
+    <h2 class="sec">Skills to pick up alongside</h2>
+    <p class="sec-sub">Take these whenever you need them. They support every step above.</p>
+    <div class="path">${alongside.map(t => pathStep(t, t.icon)).join("")}</div>
+  `);
+  wireGo();
+  document.querySelectorAll(".step").forEach(el => el.onkeydown = e => { if (e.key === "Enter") el.click(); });
+  $("search").oninput = e => searchLessons(e.target.value);
+  heroLab(); heroNet(); tickClock();
+  const fb = $("t-focus-btn"); if (fb) fb.onclick = toggleFocus;
+  updateChips();
+}
+
+// Interactive gradient-descent demo in the hero (plain canvas, no libraries)
+let labTimer = null;
+function heroLab() {
+  const cv = $("lab-cv"), lr = $("lab-lr"), msg = $("lab-msg");
+  if (!cv) return;
+  clearInterval(labTimer);
+  const W0 = -2, TARGET = 3, XMIN = -4, XMAX = 10, YMAX = 50;
+  let w = W0, trail = [W0], steps = 0;
+  const f = x => (x - TARGET) ** 2;
+  const say = (t, c) => { msg.textContent = t; msg.className = c || ""; };
+  function draw() {
+    const dpr = window.devicePixelRatio || 1, cw = cv.clientWidth, ch = cv.clientHeight;
+    cv.width = cw * dpr; cv.height = ch * dpr;
+    const x = cv.getContext("2d"); x.scale(dpr, dpr); x.clearRect(0, 0, cw, ch);
+    const px = v => (v - XMIN) / (XMAX - XMIN) * (cw - 40) + 20, py = v => ch - 26 - Math.min(v, YMAX * 1.2) / YMAX * (ch - 50);
+    x.strokeStyle = "#232a4d"; x.lineWidth = 1; x.beginPath(); x.moveTo(20, ch - 26); x.lineTo(cw - 20, ch - 26); x.stroke();
+    x.strokeStyle = "#8f88ff"; x.lineWidth = 3; x.beginPath();
+    for (let v = XMIN; v <= XMAX; v += 0.1) { v === XMIN ? x.moveTo(px(v), py(f(v))) : x.lineTo(px(v), py(f(v))); }
+    x.stroke();
+    x.fillStyle = "#7ff0c6"; x.beginPath(); x.arc(px(TARGET), py(0), 5, 0, 7); x.fill();
+    x.fillStyle = "#8f98c8"; x.font = "11px JetBrains Mono, monospace"; x.textAlign = "center"; x.fillText("minimum", px(TARGET), ch - 8);
+    x.fillStyle = "rgba(255,138,92,.45)";
+    trail.slice(-12).forEach(t => { if (t > XMIN && t < XMAX) { x.beginPath(); x.arc(px(t), py(f(t)), 3.5, 0, 7); x.fill(); } });
+    if (w > XMIN && w < XMAX) { x.fillStyle = "#ff8a5c"; x.beginPath(); x.arc(px(w), py(f(w)), 9, 0, 7); x.fill(); }
+  }
+  window.__labDraw = draw;
+  function reset() { clearInterval(labTimer); labTimer = null; w = W0; trail = [W0]; steps = 0; say("drag the slider, then train"); draw(); }
+  function step() {
+    w -= +lr.value * 2 * (w - TARGET); trail.push(w); steps++;
+    const loss = f(w);
+    if (!isFinite(loss) || Math.abs(w) > 60) { clearInterval(labTimer); labTimer = null; say("diverged: steps too big", "bad"); draw(); return; }
+    if (loss < 0.001) { clearInterval(labTimer); labTimer = null; say(`converged in ${steps} steps`, "good"); draw(); return; }
+    if (steps >= 60) { clearInterval(labTimer); labTimer = null; say(loss > 1 ? "still bouncing: lower the rate" : `close: loss ${loss.toFixed(3)}`, loss > 1 ? "bad" : ""); draw(); return; }
+    say(`step ${steps} · loss ${loss.toFixed(2)}`); draw();
+  }
+  lr.oninput = () => { $("lab-lr-v").textContent = (+lr.value).toFixed(2); };
+  $("lab-run").onclick = () => { reset(); labTimer = setInterval(step, 260); };
+  $("lab-reset").onclick = reset;
+  reset();
+  window.addEventListener("resize", draw);
+}
+
+function searchLessons(q) {
+  const box = $("results");
+  const term = q.trim().toLowerCase();
+  if (!term) { box.innerHTML = ""; return; }
+  const hits = ALL.filter(p => (p.title + " " + p.summary + " " + p.topic.name).toLowerCase().includes(term)).slice(0, 8);
+  box.innerHTML = hits.length
+    ? hits.map(p => `<div class="result" data-go="${p.id}"><b>${esc(p.title)}</b><small>${esc(p.topic.name)} · ${esc(p.summary.slice(0, 120))}</small></div>`).join("")
+    : `<div class="result"><small>No lessons match "${esc(q)}". Try the voice box (🎙).</small></div>`;
+  wireGo();
+}
+
+function topicPage(id) {
+  const t = TOPICS.find(x => x.id === id);
+  if (!t) return home();
+  renderSide(null);
+  const d = t.pages.filter(p => done.has(p.id)).length;
+  setMain(`
+    <div class="crumbs"><a href="#">dev.code</a> / ${esc(t.name)}</div>
+    <h1 class="title">${t.icon} ${esc(t.name)}</h1>
+    <p class="intro">${esc(t.desc)}</p>
+    ${certBtn(t)}
+    <div class="bar" style="max-width:420px;margin-bottom:22px"><div style="width:${Math.round(d / t.pages.length * 100)}%;background:${t.color}"></div></div>
+    <div class="cards">${t.pages.map((p, i) => `<div class="tcard" style="--c:${t.color}" data-go="${p.id}">
+      <div class="meta">Lesson ${i + 1}${done.has(p.id) ? " · ✓ done" : ""}</div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></div>`).join("")}</div>`);
+  wireGo();
+  updateChips();
+}
+
+function lessonPage(p) {
+  const t = p.topic;
+  const idx = t.pages.indexOf(p);
+  data.lastPage = p.id; saveData();
+  renderSide(p.id);
+  const prev = idx > 0 ? t.pages[idx - 1] : null;
+  const next = idx < t.pages.length - 1 ? t.pages[idx + 1] : null;
+  setMain(`
+    <div class="crumbs"><a href="#">dev.code</a> / <a href="#topic/${t.id}">${esc(t.name)}</a> / ${esc(p.title)}</div>
+    <h1 class="title">${esc(p.title)}</h1>
+    <p class="intro">${esc(p.summary)}</p>
+    <div class="toolbar">
+      <button class="btn ghost" id="read-btn">🔊 Read aloud</button>
+      <button class="btn ghost" id="mark-btn">${done.has(p.id) ? "✓ Completed" : "Mark complete"}</button>
+      <button class="btn ghost" id="bm-btn">${data.bookmarks.includes(p.id) ? "🔖 Saved" : "🔖 Save"}</button>
+    </div>
+    ${videoBlock(p)}
+    <div class="lesson">${p.html}</div>
+    ${p.code ? `<h2 class="lesson" style="margin:30px 0 10px;font-size:22px">Try it yourself</h2>
+    <div class="editor">
+      <div class="editor-head"><span>main.py</span><button class="run" id="run">▶ Run</button></div>
+      <textarea class="code" id="code" spellcheck="false">${esc(p.code)}</textarea>
+      <pre class="out" id="out">Click Run to see the output.</pre>
+    </div>` : ""}
+    ${p.exercise ? `<div class="exercise">
+      <h3>Exercise</h3><p>${esc(p.exercise.q)}</p>
+      <div class="row"><input id="ans" type="text" placeholder="Your answer">
+      <button class="btn" id="check">Check</button><span class="fb" id="fb"></span></div>
+    </div>` : ""}
+    ${notesBlock()}
+    <div class="pager">
+      ${prev ? `<button class="btn ghost" data-go="${prev.id}">← ${esc(prev.title)}</button>` : "<span></span>"}
+      ${next ? `<button class="btn" data-go="${next.id}">${esc(next.title)} →</button>` : `<button class="btn" data-go="topic/${t.id}">Finish ${esc(t.name)} ✓</button>`}
+    </div>`);
+  wireGo();
+  $("read-btn").onclick = () => speak(p.title + ". " + p.summary);
+  $("mark-btn").onclick = () => {
+    if (done.has(p.id)) { done.delete(p.id); } else { done.add(p.id); toast("+10 xp · lesson complete"); confetti(); }
+    saveDone(); lessonPage(p); updateChips();
+  };
+  $("bm-btn").onclick = () => {
+    const i = data.bookmarks.indexOf(p.id);
+    if (i >= 0) data.bookmarks.splice(i, 1); else { data.bookmarks.push(p.id); toast("Lesson saved to your home page"); }
+    saveData(); lessonPage(p);
+  };
+  wireVideo(); wireNotes(p);
+  if (p.code) $("run").onclick = () => runCode();
+  if (p.exercise) {
+    const check = () => {
+      const given = $("ans").value.trim().toLowerCase();
+      const fb = $("fb");
+      if (isCorrect(given, p.exercise)) {
+        fb.textContent = "✓ Correct"; fb.className = "fb ok";
+        if (!done.has(p.id)) { done.add(p.id); saveDone(); updateChips(); toast("+10 xp · correct!"); confetti(); }
+      } else { fb.textContent = "Not quite. Re-read the lesson and try again."; fb.className = "fb no"; }
+    };
+    $("check").onclick = check;
+    $("ans").onkeydown = e => { if (e.key === "Enter") check(); };
+  }
+  updateChips();
+  if (speakOn) speak(p.title + ". " + p.summary);
+}
+
+// ---------- Certificates ----------
+const topicDone = t => t.pages.every(p => done.has(p.id));
+const allDone = () => TOPICS.every(topicDone);
+function certBtn(t) {
+  const n = t.pages.filter(p => done.has(p.id)).length;
+  return topicDone(t) ? `<button class="btn" style="margin-bottom:18px" data-go="cert/${t.id}">🏆 Get your certificate</button>`
+    : `<p class="locked-note">🔒 Complete all ${t.pages.length} lessons to earn a certificate (${n}/${t.pages.length}).</p>`;
+}
+function certId(id) {
+  let h = 7; for (const c of me.email + id + (data.certs[id] || 0)) h = (h * 33 + c.charCodeAt(0)) >>> 0;
+  return "DC-" + h.toString(36).toUpperCase().padStart(7, "0");
+}
+function certsPage() {
+  renderSide(null);
+  const row = (id, label, sub, ok) => `<div class="course"><div><b>${label}</b><span>${sub}</span></div>${ok ? `<a href="#cert/${id}">View ↗</a>` : `<a style="opacity:.5">Locked 🔒</a>`}</div>`;
+  setMain(`<div class="crumbs"><a href="#">dev.code</a> / Certificates</div>
+    <h1 class="title">🏆 Your certificates</h1>
+    <p class="intro">Finish every lesson in a topic to earn its certificate. Finish all topics for the master certificate. Download as PNG or print to PDF.</p>
+    ${TOPICS.map(t => row(t.id, `${t.icon} ${esc(t.name)}`, `${t.pages.filter(p => done.has(p.id)).length} / ${t.pages.length} lessons`, topicDone(t))).join("")}
+    <div class="course-group" style="--c:#a78bfa"><h3>Master certificate</h3>${row("all", "🎓 AI Engineering Path", `${done.size} / ${totalPages} lessons`, allDone())}</div>`);
+  updateChips();
+}
+function certPage(id) {
+  const isAll = id === "all", t = TOPICS.find(x => x.id === id);
+  if (!(isAll ? allDone() : t && topicDone(t))) { location.hash = "certs"; return; }
+  renderSide(null);
+  if (!data.certs[id]) { data.certs[id] = Date.now(); saveData(); toast("🏆 Certificate earned!"); }
+  const title = isAll ? "AI Engineering Path (all topics)" : t.name, n = isAll ? totalPages : t.pages.length, color = isAll ? "#7c3aed" : t.color;
+  const date = new Date(data.certs[id]).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric", timeZone: "Africa/Lagos" }), cid = certId(id);
+  setMain(`<div class="crumbs"><a href="#">dev.code</a> / <a href="#certs">Certificates</a> / ${esc(title)}</div>
+    <div class="toolbar"><button class="btn" id="c-png">⬇ Download PNG</button><button class="btn ghost" id="c-print">🖨 Print / Save as PDF</button></div>
+    <div class="cert-sheet" style="--c:${color}"><div class="cb">dev.code</div><div class="ck">CERTIFICATE OF COMPLETION</div>
+      <p>This certifies that</p><h1>${esc(me.name)}</h1><p>has completed all ${n} lessons and exercises in</p><h2>${esc(title)}</h2>
+      <div class="cert-foot"><div><b>${date}</b><span>Date issued</span></div><div class="seal">🏆</div><div><b>${cid}</b><span>Certificate ID</span></div></div></div>`);
+  $("c-print").onclick = () => window.print();
+  $("c-png").onclick = () => certPng(me.name, title, n, date, cid, color);
+  updateChips();
+}
+function certPng(name, title, n, date, cid, color) {
+  const c = document.createElement("canvas"); c.width = 1600; c.height = 1130; const x = c.getContext("2d");
+  x.fillStyle = "#fffdf7"; x.fillRect(0, 0, 1600, 1130);
+  x.strokeStyle = color; x.lineWidth = 14; x.strokeRect(40, 40, 1520, 1050); x.lineWidth = 3; x.strokeRect(70, 70, 1460, 990);
+  x.textAlign = "center";
+  const t = (s, y, size, w = "400", col = "#1a1f2e") => { x.fillStyle = col; x.font = `${w} ${size}px Segoe UI, Arial, sans-serif`; x.fillText(s, 800, y); };
+  t("dev.code", 190, 64, "800", color); t("CERTIFICATE OF COMPLETION", 270, 34, "700", "#5d6678");
+  t("This certifies that", 400, 34); t(name, 520, 92, "800");
+  t(`has completed all ${n} lessons and exercises in`, 620, 34); t(title, 740, 70, "800", color);
+  t(`${date}   ·   ID ${cid}`, 960, 30, "400", "#5d6678");
+  const a = document.createElement("a"); a.href = c.toDataURL("image/png"); a.download = `devcode-certificate-${cid}.png`; a.click();
+}
+
+function courses() {
+  renderSide(null);
+  setMain(`
+    <div class="crumbs"><a href="#">dev.code</a> / AI Courses</div>
+    <h1 class="title">🎓 Courses that lead to AI</h1>
+    <p class="intro">A suggested path: Python, then data, then machine learning, then deep learning, then LLMs and engineering. All links go to official or well-known providers.</p>
+    ${COURSES.map(g => `<div class="course-group" style="--c:${g.color}"><h3>${esc(g.group)}</h3>
+      ${g.items.map(([name, note, url]) => `<div class="course"><div><b>${esc(name)}</b><span>${esc(note)}</span></div>
+      <a href="${url}" target="_blank" rel="noopener">Open ↗</a></div>`).join("")}</div>`).join("")}
+  `);
+  updateChips();
+}
+
+function wireGo() {
+  document.querySelectorAll("[data-go]").forEach(el => {
+    el.onclick = () => {
+      const target = el.dataset.go;
+      location.hash = target.startsWith("topic/") || target === "courses" ? target : target;
+      if (location.hash.slice(1) === target) route();
+    };
+  });
+}
+
+// ---------- Python runner (Pyodide, loaded on first use) ----------
+let pyPromise = null;
+function loadPython() {
+  if (!pyPromise) {
+    pyPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js";
+      s.onload = () => loadPyodide().then(resolve, reject);
+      s.onerror = () => { pyPromise = null; reject(new Error("Could not load Python. Check your internet connection.")); };
+      document.body.appendChild(s);
+    });
+  }
+  return pyPromise;
+}
+
+async function runCode() {
+  const out = $("out");
+  out.className = "out"; out.textContent = "Loading Python (first run takes about 10 seconds)...";
+  try {
+    const py = await loadPython();
+    py.runPython("import sys, io\nsys.stdout = io.StringIO()");
+    try {
+      py.runPython($("code").value);
+      const printed = py.runPython("sys.stdout.getvalue()");
+      out.textContent = printed || "(no output. Add print() to see results.)";
+    } catch (err) {
+      out.className = "out err";
+      out.textContent = String(err).split("\n").slice(-4).join("\n");
+    } finally {
+      py.runPython("sys.stdout = sys.__stdout__");
+    }
+  } catch (err) {
+    out.className = "out err";
+    out.textContent = err.message;
+  }
+}
+
+// ---------- Voice: read aloud and speech-to-text ----------
+function speak(text) {
+  if (!("speechSynthesis" in window)) { toast("Voice reading is not supported in this browser."); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.rate = 1; u.pitch = 1;
+  speechSynthesis.speak(u);
+}
+
+$("speak-toggle").onclick = () => {
+  speakOn = !speakOn;
+  data.speak = speakOn; saveData();
+  $("speak-toggle").classList.toggle("on", speakOn);
+  toast(speakOn ? "Auto-read is on: lessons are read aloud" : "Auto-read is off");
+  if (!speakOn && "speechSynthesis" in window) speechSynthesis.cancel();
+};
+$("speak-toggle").classList.toggle("on", speakOn);
+
+// The voice box finds the best matching lesson for a question (offline keyword matching).
+function answerQuestion(q) {
+  const words = q.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(w => w.length > 2 && !STOP.has(w));
+  if (!words.length) return null;
+  let best = null, bestScore = 0;
+  ALL.forEach(p => {
+    const hay = (p.title + " " + p.summary + " " + p.topic.name + " " + (p.topic.desc || "")).toLowerCase();
+    let score = 0;
+    words.forEach(w => { if (hay.includes(w)) score += (p.title.toLowerCase().includes(w) ? 3 : 1); });
+    if (score > bestScore) { bestScore = score; best = p; }
+  });
+  return bestScore > 0 ? best : null;
+}
+const STOP = new Set(["what", "how", "does", "the", "and", "for", "with", "why", "is", "are", "can", "you", "explain", "about", "tell", "me", "this", "that", "use", "make", "much", "some", "your"]);
+
+function ask(q) {
+  const box = $("voice-reply");
+  const p = answerQuestion(q);
+  if (!p) {
+    box.innerHTML = `<p>I could not find a lesson on that. Try words like "overfitting", "docker", "prompt" or "pandas".</p>`;
+    return;
+  }
+  box.innerHTML = `<p><b>${esc(p.title)}</b> (${esc(p.topic.name)})</p><p>${esc(p.summary)}</p><p><a href="#${p.id}" id="open-ans">Open lesson →</a></p>`;
+  $("open-ans").onclick = () => setTimeout(() => $("voice-panel").classList.add("hidden"), 50);
+  speak(p.summary);
+}
+
+$("voice-fab").onclick = () => {
+  $("voice-panel").classList.toggle("hidden");
+  if (!$("voice-panel").classList.contains("hidden")) $("voice-q").focus();
+};
+$("voice-q").onkeydown = e => { if (e.key === "Enter" && e.target.value.trim()) ask(e.target.value); };
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+$("mic").onclick = () => {
+  if (!SR) { toast("Voice input needs Chrome or Edge."); return; }
+  const rec = new SR();
+  rec.lang = "en-US";
+  rec.interimResults = false;
+  $("voice-fab").classList.add("listening");
+  $("voice-hint").textContent = "Listening... ask your question.";
+  rec.onresult = e => {
+    const said = e.results[0][0].transcript;
+    $("voice-q").value = said;
+    ask(said);
+  };
+  rec.onend = () => { $("voice-fab").classList.remove("listening"); $("voice-hint").textContent = "Type a question, or press the mic and speak."; };
+  rec.onerror = () => { $("voice-hint").textContent = "Could not hear you. Check the microphone permission."; };
+  rec.start();
+};
+
+// ---------- Helpers ----------
+let toastTimer;
+function toast(msg) {
+  let t = document.getElementById("toast");
+  if (!t) {
+    t = document.createElement("div");
+    t.id = "toast";
+    t.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1b2030;border:1px solid #5eead4;color:#e8ebf3;padding:12px 18px;border-radius:12px;font-family:Consolas,monospace;font-size:14px;z-index:40;transition:opacity .3s";
+    document.body.appendChild(t);
+  }
+  t.textContent = msg; t.style.opacity = "1";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.style.opacity = "0", 2200);
+}
+
+$("brand").onclick = () => { location.hash = ""; route(); };
+$("menu-btn").onclick = () => $("side").classList.toggle("open");
+
+// ---------- Theme ----------
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+  $("theme-btn").textContent = t === "light" ? "🌙" : "☀️"; if (window.__labDraw) window.__labDraw();
+}
+$("theme-btn").onclick = () => setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
+let savedTheme = null; try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
+setTheme(savedTheme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+
+// ---------- Accounts (stored in this browser only) ----------
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+async function hashPw(pw, salt) {
+  if (!(window.crypto && crypto.subtle)) { let h = 0; for (const c of salt + pw) h = (h * 31 + c.charCodeAt(0)) | 0; return "weak" + h; }
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+  return b64(await crypto.subtle.deriveBits({ name: "PBKDF2", salt: new TextEncoder().encode(salt), iterations: 150000, hash: "SHA-256" }, key, 256));
+}
+function getSession() { try { return sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY); } catch (e) { return null; } }
+function setSession(email, remember) {
+  try { sessionStorage.removeItem(SESSION_KEY); localStorage.removeItem(SESSION_KEY); (remember ? localStorage : sessionStorage).setItem(SESSION_KEY, email); } catch (e) {}
+}
+function clearSession() { try { sessionStorage.removeItem(SESSION_KEY); localStorage.removeItem(SESSION_KEY); } catch (e) {} }
+
+let mode = "in";
+function setMode(m) {
+  mode = m;
+  $("tab-in").classList.toggle("on", m === "in"); $("tab-up").classList.toggle("on", m === "up");
+  document.querySelectorAll(".up-only").forEach(e => e.classList.toggle("hidden", m !== "up"));
+  $("auth-go").textContent = m === "in" ? "Sign in →" : "Create account →";
+  $("a-pw").autocomplete = m === "in" ? "current-password" : "new-password";
+  $("auth-err").textContent = "";
+}
+$("tab-in").onclick = () => setMode("in");
+$("tab-up").onclick = () => setMode("up");
+$("pw-eye").onclick = () => { const t = $("a-pw").type === "password"; $("a-pw").type = t ? "text" : "password"; };
+$("a-pw").oninput = e => {
+  const v = e.target.value; let n = 0;
+  if (v.length >= 8) n++; if (v.length >= 12) n++; if (/[A-Z]/.test(v) && /[a-z]/.test(v)) n++; if (/\d/.test(v) && /[^A-Za-z0-9]/.test(v)) n++;
+  $("meter").style.width = n * 25 + "%"; $("meter").style.background = ["var(--red)", "var(--red)", "var(--amber)", "var(--green)", "var(--green)"][n];
+};
+
+$("auth-form").onsubmit = async e => {
+  e.preventDefault();
+  const err = $("auth-err"); err.textContent = "";
+  const email = $("a-email").value.trim().toLowerCase(), pw = $("a-pw").value, users = lsGet(USERS_KEY, {});
+  if (!/^\S+@\S+\.\S+$/.test(email)) { err.textContent = "Enter a valid email address."; return; }
+  if (mode === "up") {
+    const name = $("a-name").value.trim();
+    if (name.length < 2) { err.textContent = "Please enter your name."; return; }
+    if (pw.length < 8) { err.textContent = "Password must be at least 8 characters."; return; }
+    if (pw !== $("a-pw2").value) { err.textContent = "Passwords do not match."; return; }
+    if (users[email]) { err.textContent = "That email already has an account. Sign in instead."; return; }
+    const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
+    users[email] = { name, salt, hash: await hashPw(pw, salt), created: Date.now() };
+    if (!Object.keys(users).length || Object.keys(users).length === 1) {   // first account keeps old saved progress
+      try { const old = JSON.parse(localStorage.getItem("devcode-v3-done") || "[]"); if (old.length) lsSet("devcode-data-" + email, { done: old }); } catch (x) {}
+    }
+    lsSet(USERS_KEY, users);
+  } else {
+    const u = users[email];
+    if (!u || u.hash !== await hashPw(pw, u.salt)) { err.textContent = "Incorrect email or password."; return; }
+  }
+  setSession(email, $("a-remember").checked);
+  $("a-pw").value = ""; $("a-pw2").value = "";
+  window.__fresh = true; startApp(email);
+};
+
+function touchStreak() {
+  const day = d => d.toLocaleDateString("en-CA", { timeZone: "Africa/Lagos" }), today = day(new Date()), y = new Date(Date.now() - 864e5);
+  if (data.last === today) return;
+  data.streak = data.last === day(y) ? data.streak + 1 : 1; data.last = today; saveData();
+}
+function startApp(email) {
+  const u = lsGet(USERS_KEY, {})[email];
+  me = { email, name: u.name };
+  data = Object.assign({ done: [], bookmarks: [], certs: {}, streak: 0, last: "", lastPage: "", speak: false, sessions: [], active: null, logins: [], days: {}, notes: {}, prev: null }, lsGet("devcode-data-" + email, {}));
+  done = new Set(data.done); speakOn = !!data.speak;
+  if (data.prev === null) data.prev = done.size;
+  logLogin();
+  touchStreak();
+  $("speak-toggle").classList.toggle("on", speakOn);
+  $("avatar").textContent = u.name.trim().split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
+  $("u-name").textContent = u.name; $("u-email").textContent = email;
+  $("auth").classList.add("hidden"); document.body.classList.remove("locked");
+  renderSide(null); route(); tickClock(); toast(`Welcome, ${u.name.split(" ")[0]} · ${data.streak}-day streak 🔥`);
+}
+function showAuth() {
+  me = null; data = null; $("main").innerHTML = "";
+  document.body.classList.add("locked"); $("auth").classList.remove("hidden");
+  $("umenu").classList.add("hidden"); $("voice-panel").classList.add("hidden");
+  setMode("in"); $("a-email").focus();
+}
+
+$("avatar").onclick = e => { e.stopPropagation(); $("umenu").classList.toggle("hidden"); };
+document.addEventListener("click", e => { if (!e.target.closest(".user")) $("umenu").classList.add("hidden"); });
+$("logout-btn").onclick = () => { clearSession(); if ("speechSynthesis" in window) speechSynthesis.cancel(); location.hash = ""; showAuth(); };
+$("reset-btn").onclick = () => {
+  $("umenu").classList.add("hidden");
+  if (!confirm("Reset all your progress and saved lessons? This cannot be undone.")) return;
+  done.clear(); data.bookmarks = []; data.lastPage = ""; saveData(); updateChips(); route(); toast("Progress reset");
+};
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && me && $("search") && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $("search").focus(); }
+});
+
+// =====================================================================
+// FEATURES: videos, clock, study sessions, dashboard, notes, badges, effects
+// =====================================================================
+const TZ = "Africa/Lagos";   // West Africa Time (WAT, UTC+1)
+const dayKey = (d = new Date()) => d.toLocaleDateString("en-CA", { timeZone: TZ });
+const hourWAT = d => +d.toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: TZ }) % 24;
+const clockStr = (d = new Date()) => d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: TZ });
+const greeting = d => { const h = hourWAT(d); return h < 5 ? "Still up" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"; };
+const mmss = s => (s >= 3600 ? Math.floor(s / 3600) + ":" + String(Math.floor(s % 3600 / 60)).padStart(2, "0") : Math.floor(s / 60)) + ":" + String(s % 60).padStart(2, "0");
+const fmtDur = s => { const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? `${h}h ${m}m` : m ? `${m}m` : `${s}s`; };
+const fmtWhen = t => new Date(t).toLocaleString([], { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: TZ });
+const activeSecs = () => data && data.active ? Math.floor((Date.now() - data.active.start) / 1000) : 0;
+const secsOn = key => data.sessions.filter(s => dayKey(new Date(s.start)) === key).reduce((n, s) => n + s.secs, 0) + (data.active && dayKey(new Date(data.active.start)) === key ? activeSecs() : 0);
+const totalSecs = () => data.sessions.reduce((n, s) => n + s.secs, 0) + activeSecs();
+
+// ---------- Exercise answers: forgiving match ----------
+function isCorrect(given, ex) {
+  const norm = s => String(s).toLowerCase().replace(/[^a-z0-9_. ]/g, "").replace(/\.+$/, "").replace(/^(a|an|the) /, "").replace(/\s+/g, " ").trim();
+  return !!norm(given) && [ex.a, ...(ex.alt || [])].map(norm).includes(norm(given));
+}
+
+// ---------- Videos (click to load, privacy-friendly embed) ----------
+const VIDEOS = {
+  "py-intro": { id: "rfscVS0vtbw", title: "Python for beginners: full course", by: "freeCodeCamp" },
+  "ml-gd": { id: "IHZwWFHWa-w", title: "Gradient descent, how neural networks learn", by: "3Blue1Brown" },
+  "dl-neuron": { id: "aircAruvnKk", title: "But what is a neural network?", by: "3Blue1Brown" },
+  "dl-backprop": { id: "Ilg3gGewQ5U", title: "Backpropagation, intuitively", by: "3Blue1Brown" },
+  "dl-attention": { id: "wjZofJX0v4M", title: "Transformers, the tech behind LLMs", by: "3Blue1Brown" },
+  "llm-tokens": { id: "zjkBMFhNj_g", title: "Intro to large language models", by: "Andrej Karpathy" },
+  "git-basics": { id: "RGOj5yH7evk", title: "Git and GitHub for beginners", by: "freeCodeCamp" },
+  "sql-select": { id: "HXV3zeQKqGY", title: "SQL tutorial: full database course", by: "freeCodeCamp" },
+  "math-vec": { id: "LyGKycYT2v0", title: "Dot products and duality", by: "3Blue1Brown" },
+  "math-prob": { id: "HZGCoVF3YvM", title: "Bayes theorem, the geometry of changing beliefs", by: "3Blue1Brown" },
+  "gen-diffusion": { link: "https://www.3blue1brown.com/lessons/diffusion", title: "But how do AI images and videos actually work?", by: "3Blue1Brown with Welch Labs" }
+};
+function videoBlock(p) {
+  const v = VIDEOS[p.id], q = encodeURIComponent(p.title + " tutorial");
+  const more = `<a class="vlink" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">More videos on YouTube ↗</a>`;
+  if (v && v.id) return `<section class="video" style="--c:${p.topic.color}"><div class="vframe" data-vid="${v.id}" data-title="${esc(v.title)}" tabindex="0" role="button" aria-label="Play video: ${esc(v.title)}">
+    <div class="vplay" aria-hidden="true">▶</div><div class="vcap"><b>${esc(v.title)}</b><span>${esc(v.by)} · click to play</span></div></div>${more}</section>`;
+  if (v && v.link) return `<section class="video flat"><a class="vlink big" href="${v.link}" target="_blank" rel="noopener">▶ Watch: ${esc(v.title)} (${esc(v.by)}) ↗</a>${more}</section>`;
+  return `<section class="video flat">${more}</section>`;
+}
+function wireVideo() {
+  document.querySelectorAll(".vframe").forEach(el => {
+    const play = () => {
+      el.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${el.dataset.vid}?autoplay=1&rel=0" title="${el.dataset.title}" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      el.classList.add("playing"); el.onclick = null;
+    };
+    el.onclick = play; el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(); } };
+  });
+}
+
+// ---------- Notes ----------
+function notesBlock() { return `<section class="notes"><h3>📝 My notes</h3><textarea id="note" placeholder="Write what you learned in your own words. Notes save automatically on this device."></textarea><small id="note-s"></small></section>`; }
+function wireNotes(p) {
+  const ta = $("note"); if (!ta) return;
+  ta.value = data.notes[p.id] || ""; let t;
+  ta.oninput = () => { $("note-s").textContent = "Saving..."; clearTimeout(t); t = setTimeout(() => { data.notes[p.id] = ta.value; saveData(); $("note-s").textContent = "Saved " + clockStr(); }, 500); };
+}
+
+// ---------- Clock and study sessions ----------
+function tickClock() {
+  if (!data || !me) return;
+  const d = new Date();
+  $("clock-chip").textContent = d.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short", timeZone: TZ }) + " · " + clockStr(d) + " WAT";
+  const s = activeSecs(), fb = $("focus-btn");
+  fb.textContent = data.active ? "⏸ " + mmss(s) : "▶ Study";
+  fb.classList.toggle("live", !!data.active);
+  fb.title = data.active ? "Stop and save this study session" : "Start a study session";
+  if (data.active && s >= 1500 && !data.active.notified) { data.active.notified = true; saveData(); toast("25 minutes done. Take a 5 minute break."); }
+  const tt = $("t-time");
+  if (tt) {
+    tt.textContent = clockStr(d);
+    $("t-date").textContent = d.toLocaleDateString([], { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: TZ }) + " · WAT (UTC+1)";
+    $("t-greet").textContent = greeting(d) + ", " + me.name.split(" ")[0];
+    $("t-focus-text").textContent = data.active ? `Session running: ${mmss(s)}` : `${fmtDur(secsOn(dayKey()))} studied today`;
+    $("t-focus-btn").textContent = data.active ? "⏸ Stop and save" : "▶ Start session";
+  }
+}
+setInterval(tickClock, 1000);
+function toggleFocus() {
+  if (!data) return;
+  if (data.active) {
+    const secs = activeSecs(), a = data.active;
+    data.active = null;
+    if (secs >= 10) { data.sessions.push({ start: a.start, end: Date.now(), secs, lessons: Math.max(0, done.size - a.base) }); data.sessions = data.sessions.slice(-200); toast(`Session saved · ${fmtDur(secs)}`); }
+    else toast("Session too short to save");
+  } else { data.active = { start: Date.now(), base: done.size }; toast("Study session started. Good luck!"); }
+  saveData(); tickClock(); updateChips();
+  if (location.hash === "#dashboard") route();
+}
+$("focus-btn").onclick = toggleFocus;
+function logLogin() {
+  if (window.__fresh) { data.logins.push(Date.now()); data.logins = data.logins.slice(-10); window.__fresh = false; saveData(); }
+}
+
+// ---------- Home extras: ticker + today strip ----------
+function ticker() {
+  const items = ["Python", "NumPy", "pandas", "scikit-learn", "PyTorch", "Transformers", "LLMs", "RAG", "Agents", "Diffusion", "Reinforcement Learning", "FastAPI", "Docker", "SQL", "Git"];
+  const row = items.map(i => `<span>${i}</span>`).join("");
+  return `<div class="ticker" aria-hidden="true"><div class="ticker-track">${row}${row}</div></div>`;
+}
+function todayStrip() {
+  const goal = 2, n = data.days[dayKey()] || 0, pct = Math.min(100, Math.round(n / goal * 100));
+  return `<section class="today">
+    <div class="t-clock"><div class="t-time" id="t-time">--:--</div><div class="t-date" id="t-date"></div><div class="t-greet" id="t-greet"></div></div>
+    <div class="t-goal"><div class="ring" style="--p:${pct}"><b>${n}/${goal}</b></div>
+      <div><b>Daily goal</b><span>${n >= goal ? "Goal reached. Nice work." : `Finish ${goal - n} more lesson${goal - n > 1 ? "s" : ""} today`}</span></div></div>
+    <div class="t-focus"><b>Study session</b><span id="t-focus-text"></span>
+      <div class="t-actions"><button class="btn" id="t-focus-btn">▶ Start session</button><a href="#dashboard">All sessions</a></div></div>
+  </section>`;
+}
+
+// ---------- Dashboard ----------
+const BADGES = [
+  ["🌱", "First lesson", "Finish one lesson", () => done.size >= 1],
+  ["📚", "5 lessons", "Finish five lessons", () => done.size >= 5],
+  ["🏅", "15 lessons", "Finish fifteen lessons", () => done.size >= 15],
+  ["🧠", "30 lessons", "Finish thirty lessons", () => done.size >= 30],
+  ["🏆", "Topic complete", "Finish every lesson in a topic", () => TOPICS.some(topicDone)],
+  ["🔥", "3-day streak", "Study three days in a row", () => data.streak >= 3],
+  ["⚡", "7-day streak", "Study seven days in a row", () => data.streak >= 7],
+  ["⏱️", "First session", "Save a study session", () => data.sessions.length >= 1],
+  ["⌛", "One hour", "Study for one hour in total", () => totalSecs() >= 3600],
+  ["📝", "Note taker", "Write a lesson note", () => Object.values(data.notes).some(v => v && v.trim())],
+  ["🦉", "Night owl", "Start a session after midnight", () => data.sessions.some(s => hourWAT(new Date(s.start)) < 5)],
+  ["🎓", "Master", "Finish every lesson", () => allDone()]
+];
+function dashboardPage() {
+  renderSide(null);
+  const days = [...Array(7)].map((_, i) => { const d = new Date(Date.now() - (6 - i) * 864e5); const k = dayKey(d); return { k, label: d.toLocaleDateString([], { weekday: "short", timeZone: TZ }), n: data.days[k] || 0, m: Math.round(secsOn(k) / 60) }; });
+  const max = Math.max(3, ...days.map(d => d.n));
+  const earned = BADGES.filter(b => b[3]()).length;
+  const rows = data.sessions.slice(-12).reverse().map(s => `<tr><td>${fmtWhen(s.start)}</td><td>${fmtDur(s.secs)}</td><td>${s.lessons}</td></tr>`).join("");
+  setMain(`
+    <div class="crumbs"><a href="#">dev.code</a> / Dashboard</div>
+    <h1 class="title">📅 Your dashboard</h1>
+    <p class="intro">Study sessions, daily activity and badges, all saved on this device.</p>
+    <section class="today">
+      <div class="t-clock"><div class="t-time" id="t-time">--:--</div><div class="t-date" id="t-date"></div><div class="t-greet" id="t-greet"></div></div>
+      <div class="t-goal"><div class="ring" style="--p:${Math.min(100, Math.round((data.days[dayKey()] || 0) / 2 * 100))}"><b>${data.days[dayKey()] || 0}/2</b></div><div><b>Daily goal</b><span>Two lessons a day</span></div></div>
+      <div class="t-focus"><b>Study session</b><span id="t-focus-text"></span><div class="t-actions"><button class="btn" id="t-focus-btn">▶ Start session</button></div></div>
+    </section>
+    <div class="stats">
+      <div class="stat"><b>${fmtDur(secsOn(dayKey()))}</b><span>studied today</span></div>
+      <div class="stat"><b>${fmtDur(totalSecs())}</b><span>studied in total</span></div>
+      <div class="stat"><b>${data.sessions.length}</b><span>saved sessions</span></div>
+      <div class="stat"><b>${data.streak}</b><span>day streak</span></div>
+    </div>
+    <h2 class="sec">Last 7 days</h2>
+    <div class="chart" role="img" aria-label="Lessons finished per day for the last seven days">
+      ${days.map(d => `<div class="col"><span class="val">${d.n}</span><div class="bar-v" style="height:${Math.round(d.n / max * 100)}%"></div><span class="lab">${d.label}</span><span class="min">${d.m}m</span></div>`).join("")}
+    </div>
+    <p class="sec-sub" style="margin-top:8px">Bars show lessons finished. The small number under each day is minutes studied.</p>
+    <h2 class="sec">Badges <small class="muted">${earned} of ${BADGES.length}</small></h2>
+    <div class="badges">${BADGES.map(b => { const ok = b[3](); return `<div class="badge${ok ? " on" : ""}" title="${esc(b[2])}"><div class="bi">${ok ? b[0] : "🔒"}</div><b>${esc(b[1])}</b><span>${esc(b[2])}</span></div>`; }).join("")}</div>
+    <h2 class="sec">Session log</h2>
+    ${rows ? `<div class="tablewrap"><table class="log"><thead><tr><th>Started</th><th>Length</th><th>Lessons finished</th></tr></thead><tbody>${rows}</tbody></table></div>`
+      : `<div class="empty">No sessions yet. Press <b>▶ Study</b> at the top of the page when you begin, and stop it when you finish.</div>`}
+    <h2 class="sec">Recent sign-ins</h2>
+    ${data.logins.length ? `<ul class="logins">${data.logins.slice().reverse().slice(0, 5).map(t => `<li>${fmtWhen(t)} <span>this device</span></li>`).join("")}</ul>` : `<div class="empty">Sign-ins are recorded the next time you sign in.</div>`}
+  `);
+  $("t-focus-btn").onclick = toggleFocus;
+  tickClock(); updateChips();
+}
+
+// ---------- Visual effects ----------
+const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+function confetti() {
+  if (reduceMotion()) return;
+  const c = document.createElement("canvas");
+  c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60";
+  c.width = innerWidth; c.height = innerHeight; document.body.appendChild(c);
+  const x = c.getContext("2d"), cols = ["#3a2fe0", "#ff6a3d", "#7ff0c6", "#ffcb6b", "#f472b6", "#22d3ee"];
+  const ps = Array.from({ length: 110 }, () => ({ x: innerWidth / 2, y: innerHeight * .4, vx: (Math.random() - .5) * 16, vy: -Math.random() * 14 - 3, r: Math.random() * 6 + 4, c: cols[(Math.random() * cols.length) | 0], a: Math.random() * 6 }));
+  let f = 0;
+  (function loop() {
+    x.clearRect(0, 0, c.width, c.height);
+    ps.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.a += .2; x.fillStyle = p.c; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.6); x.restore(); });
+    if (++f < 120) requestAnimationFrame(loop); else c.remove();
+  })();
+}
+
+let netRaf = 0;
+function heroNet() {
+  cancelAnimationFrame(netRaf);
+  const cv = $("hero-net"); if (!cv) return;
+  const x = cv.getContext("2d"); let w = 0, h = 0, pts = [];
+  const size = () => { const dpr = devicePixelRatio || 1; w = cv.clientWidth; h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!pts.length) pts = Array.from({ length: 38 }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4, r: Math.random() * 2 + 1.5 })); };
+  size(); window.addEventListener("resize", size);
+  const frame = () => {
+    if (!document.body.contains(cv)) { window.removeEventListener("resize", size); return; }
+    x.clearRect(0, 0, w, h);
+    const col = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#3a2fe0";
+    pts.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1; });
+    x.strokeStyle = col; x.fillStyle = col;
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
+      if (d < 140) { x.globalAlpha = (1 - d / 140) * .5; x.lineWidth = 1; x.beginPath(); x.moveTo(pts[i].x, pts[i].y); x.lineTo(pts[j].x, pts[j].y); x.stroke(); }
+    }
+    x.globalAlpha = .8; pts.forEach(p => { x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); }); x.globalAlpha = 1;
+    if (!reduceMotion()) netRaf = requestAnimationFrame(frame);
+  };
+  frame();
+}
+
+// reading progress bar
+window.addEventListener("scroll", () => {
+  const b = $("read-bar"); if (!b) return;
+  const h = document.documentElement.scrollHeight - innerHeight;
+  b.style.width = h > 0 ? Math.min(100, scrollY / h * 100) + "%" : "0";
+}, { passive: true });
+
+
+// Initial render: show the login screen unless a saved session exists
+(function boot() {
+  const email = getSession();
+  if (email && lsGet(USERS_KEY, {})[email]) startApp(email); else showAuth();
+})();
+</script>
+</body>
+</html>
